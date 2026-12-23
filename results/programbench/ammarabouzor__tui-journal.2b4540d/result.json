@@ -1,0 +1,168 @@
+{
+  "agents": [
+    {
+      "agent": 0,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "actions": 2652,
+      "calls": 2713,
+      "nostop": {
+        "nocall": 61,
+        "backoffs": 34,
+        "backoff_s": 3090.0,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 15,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 1,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 2977,
+      "calls": 3091,
+      "nostop": {
+        "nocall": 114,
+        "backoffs": 93,
+        "backoff_s": 10091.8,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 6,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 2,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 2617,
+      "calls": 2681,
+      "nostop": {
+        "nocall": 64,
+        "backoffs": 46,
+        "backoff_s": 4645.4,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 16,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 3,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "actions": 2534,
+      "calls": 2621,
+      "nostop": {
+        "nocall": 87,
+        "backoffs": 76,
+        "backoff_s": 8670.0,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 10,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    }
+  ],
+  "error": null,
+  "cleanup_errors": [
+    {
+      "container": "scalemas-da1389d0b789-0",
+      "error": ""
+    },
+    {
+      "container": "scalemas-da1389d0b789-1",
+      "error": ""
+    },
+    {
+      "container": "scalemas-da1389d0b789-2",
+      "error": ""
+    },
+    {
+      "container": "scalemas-da1389d0b789-3",
+      "error": ""
+    },
+    {
+      "volume": "scalemas-da1389d0b789-work",
+      "error": "docker failed: Error response from daemon: remove scalemas-da1389d0b789-work: volume is in use - [81fbc195d23515db802ab3461738a4a6dc5a016873e818a0b97035642fa95f2b, b5f47f2a96d980540728cc500cd73e270044bed9b4383faf9fc2474990b447e5, fc02a19699bf8bc18ae3548077db8b1767e6312f7574e510012b4f5a82927abc, 6614550f7df63584d724ff815d9656db5b256945d015e546cc1dd188d621d872]\n"
+    },
+    {
+      "volume": "scalemas-da1389d0b789-mywork-0",
+      "error": "docker failed: Error response from daemon: remove scalemas-da1389d0b789-mywork-0: volume is in use - [81fbc195d23515db802ab3461738a4a6dc5a016873e818a0b97035642fa95f2b]\n"
+    },
+    {
+      "volume": "scalemas-da1389d0b789-mywork-1",
+      "error": "docker failed: Error response from daemon: remove scalemas-da1389d0b789-mywork-1: volume is in use - [b5f47f2a96d980540728cc500cd73e270044bed9b4383faf9fc2474990b447e5]\n"
+    },
+    {
+      "volume": "scalemas-da1389d0b789-mywork-2",
+      "error": "docker failed: Error response from daemon: remove scalemas-da1389d0b789-mywork-2: volume is in use - [fc02a19699bf8bc18ae3548077db8b1767e6312f7574e510012b4f5a82927abc]\n"
+    },
+    {
+      "volume": "scalemas-da1389d0b789-mywork-3",
+      "error": "docker failed: Error response from daemon: remove scalemas-da1389d0b789-mywork-3: volume is in use - [6614550f7df63584d724ff815d9656db5b256945d015e546cc1dd188d621d872]\n"
+    }
+  ],
+  "dollar_budget": null,
+  "elapsed_seconds": 22085.807973384857,
+  "output_tokens": 4139525,
+  "input_tokens": 1413494345,
+  "uncertain_reserved_output_tokens": 32768,
+  "substrate_steps": 10780,
+  "complete": false,
+  "nostop": {
+    "tool_choice": "required",
+    "signalled": false,
+    "early_stops": [],
+    "spending_cap": false
+  },
+  "shared_work": {
+    "volume": "scalemas-da1389d0b789-work",
+    "submission": "official/shared/ammarabouzor__tui-journal.2b4540d/submission.tar.gz",
+    "export_error": null
+  },
+  "private_work": {
+    "reference_only": true,
+    "agents": [
+      {
+        "agent": 0,
+        "volume": "scalemas-da1389d0b789-mywork-0",
+        "submission": "official/private/agent_0/ammarabouzor__tui-journal.2b4540d/submission.tar.gz"
+      },
+      {
+        "agent": 1,
+        "volume": "scalemas-da1389d0b789-mywork-1",
+        "submission": "official/private/agent_1/ammarabouzor__tui-journal.2b4540d/submission.tar.gz"
+      },
+      {
+        "agent": 2,
+        "volume": "scalemas-da1389d0b789-mywork-2",
+        "submission": "official/private/agent_2/ammarabouzor__tui-journal.2b4540d/submission.tar.gz"
+      },
+      {
+        "agent": 3,
+        "volume": "scalemas-da1389d0b789-mywork-3",
+        "submission": "official/private/agent_3/ammarabouzor__tui-journal.2b4540d/submission.tar.gz"
+      }
+    ]
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "agents": [
+    {
+      "agent": 0,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "actions": 1861,
+      "calls": 2025,
+      "nostop": {
+        "nocall": 164,
+        "backoffs": 131,
+        "backoff_s": 13890.0,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 6,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 1,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 1018,
+      "calls": 1192,
+      "nostop": {
+        "nocall": 174,
+        "backoffs": 148,
+        "backoff_s": 15937.3,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 2,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 2,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "actions": 4093,
+      "calls": 4154,
+      "nostop": {
+        "nocall": 61,
+        "backoffs": 37,
+        "backoff_s": 3510.0,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 11,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 3,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 597,
+      "calls": 783,
+      "nostop": {
+        "nocall": 186,
+        "backoffs": 158,
+        "backoff_s": 17682.8,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 3,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    }
+  ],
+  "error": null,
+  "cleanup_errors": [],
+  "dollar_budget": null,
+  "elapsed_seconds": 21602.149861574173,
+  "output_tokens": 2865694,
+  "input_tokens": 1038132051,
+  "uncertain_reserved_output_tokens": 32768,
+  "substrate_steps": 7569,
+  "complete": true,
+  "nostop": {
+    "tool_choice": "required",
+    "signalled": false,
+    "early_stops": [],
+    "spending_cap": false
+  },
+  "shared_work": {
+    "volume": "scalemas-9166ec95df8f-work",
+    "submission": "official/shared/robertdavidgraham__masscan.b99d433/submission.tar.gz",
+    "export_error": null
+  },
+  "private_work": {
+    "reference_only": true,
+    "agents": [
+      {
+        "agent": 0,
+        "volume": "scalemas-9166ec95df8f-mywork-0",
+        "submission": "official/private/agent_0/robertdavidgraham__masscan.b99d433/submission.tar.gz"
+      },
+      {
+        "agent": 1,
+        "volume": "scalemas-9166ec95df8f-mywork-1",
+        "submission": "official/private/agent_1/robertdavidgraham__masscan.b99d433/submission.tar.gz"
+      },
+      {
+        "agent": 2,
+        "volume": "scalemas-9166ec95df8f-mywork-2",
+        "submission": "official/private/agent_2/robertdavidgraham__masscan.b99d433/submission.tar.gz"
+      },
+      {
+        "agent": 3,
+        "volume": "scalemas-9166ec95df8f-mywork-3",
+        "submission": "official/private/agent_3/robertdavidgraham__masscan.b99d433/submission.tar.gz"
+      }
+    ]
+  }
+}

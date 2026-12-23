@@ -1,0 +1,143 @@
+{
+  "agents": [
+    {
+      "agent": 0,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "actions": 164,
+      "calls": 339,
+      "nostop": {
+        "nocall": 175,
+        "backoffs": 165,
+        "backoff_s": 19050.0,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 1,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 1,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "actions": 3283,
+      "calls": 3332,
+      "nostop": {
+        "nocall": 49,
+        "backoffs": 36,
+        "backoff_s": 4080.0,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 11,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 2,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 2971,
+      "calls": 3047,
+      "nostop": {
+        "nocall": 76,
+        "backoffs": 58,
+        "backoff_s": 6200.8,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 11,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 3,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "actions": 2336,
+      "calls": 2339,
+      "nostop": {
+        "nocall": 3,
+        "backoffs": 1,
+        "backoff_s": 30.0,
+        "api_retries": 1
+      },
+      "compaction": {
+        "compactions": 18,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    }
+  ],
+  "error": null,
+  "cleanup_errors": [
+    {
+      "container": "scalemas-a991f4032475-3",
+      "error": ""
+    },
+    {
+      "volume": "scalemas-a991f4032475-work",
+      "error": "docker failed: Error response from daemon: remove scalemas-a991f4032475-work: volume is in use - [ce1b0c658abfc83fb3c7aeb0311f6d1d1b6593b27a19103b053f5292a4d6ecd7]\n"
+    },
+    {
+      "volume": "scalemas-a991f4032475-mywork-3",
+      "error": "docker failed: Error response from daemon: remove scalemas-a991f4032475-mywork-3: volume is in use - [ce1b0c658abfc83fb3c7aeb0311f6d1d1b6593b27a19103b053f5292a4d6ecd7]\n"
+    }
+  ],
+  "dollar_budget": null,
+  "elapsed_seconds": 21725.976583003998,
+  "output_tokens": 3509110,
+  "input_tokens": 1183317461,
+  "uncertain_reserved_output_tokens": 49152,
+  "substrate_steps": 8754,
+  "complete": false,
+  "nostop": {
+    "tool_choice": "required",
+    "signalled": false,
+    "early_stops": [],
+    "spending_cap": false
+  },
+  "shared_work": {
+    "volume": "scalemas-a991f4032475-work",
+    "submission": "official/shared/ivanceras__svgbob.6d00ad9/submission.tar.gz",
+    "export_error": null
+  },
+  "private_work": {
+    "reference_only": true,
+    "agents": [
+      {
+        "agent": 0,
+        "volume": "scalemas-a991f4032475-mywork-0",
+        "submission": "official/private/agent_0/ivanceras__svgbob.6d00ad9/submission.tar.gz"
+      },
+      {
+        "agent": 1,
+        "volume": "scalemas-a991f4032475-mywork-1",
+        "submission": "official/private/agent_1/ivanceras__svgbob.6d00ad9/submission.tar.gz"
+      },
+      {
+        "agent": 2,
+        "volume": "scalemas-a991f4032475-mywork-2",
+        "submission": "official/private/agent_2/ivanceras__svgbob.6d00ad9/submission.tar.gz"
+      },
+      {
+        "agent": 3,
+        "volume": "scalemas-a991f4032475-mywork-3",
+        "submission": "official/private/agent_3/ivanceras__svgbob.6d00ad9/submission.tar.gz"
+      }
+    ]
+  }
+}

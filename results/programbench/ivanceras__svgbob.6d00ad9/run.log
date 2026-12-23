@@ -1,0 +1,360 @@
+[sm] sm6_svgbob start 2026-11-28T02:25:15Z task=ivanceras__svgbob.6d00ad9 cpus=12-21 flags=--paper-prompt --round-decay --nostop --shared-work --private-work --compact --compact-at 200000
+{
+  "agents": [
+    {
+      "agent": 0,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "actions": 164,
+      "calls": 339,
+      "nostop": {
+        "nocall": 175,
+        "backoffs": 165,
+        "backoff_s": 19050.0,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 1,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 1,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "actions": 3283,
+      "calls": 3332,
+      "nostop": {
+        "nocall": 49,
+        "backoffs": 36,
+        "backoff_s": 4080.0,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 11,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 2,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 2971,
+      "calls": 3047,
+      "nostop": {
+        "nocall": 76,
+        "backoffs": 58,
+        "backoff_s": 6200.8,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 11,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 3,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "actions": 2336,
+      "calls": 2339,
+      "nostop": {
+        "nocall": 3,
+        "backoffs": 1,
+        "backoff_s": 30.0,
+        "api_retries": 1
+      },
+      "compaction": {
+        "compactions": 18,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    }
+  ],
+  "error": null,
+  "cleanup_errors": [
+    {
+      "container": "scalemas-a991f4032475-3",
+      "error": ""
+    },
+    {
+      "volume": "scalemas-a991f4032475-work",
+      "error": "docker failed: Error response from daemon: remove scalemas-a991f4032475-work: volume is in use - [ce1b0c658abfc83fb3c7aeb0311f6d1d1b6593b27a19103b053f5292a4d6ecd7]\n"
+    },
+    {
+      "volume": "scalemas-a991f4032475-mywork-3",
+      "error": "docker failed: Error response from daemon: remove scalemas-a991f4032475-mywork-3: volume is in use - [ce1b0c658abfc83fb3c7aeb0311f6d1d1b6593b27a19103b053f5292a4d6ecd7]\n"
+    }
+  ],
+  "dollar_budget": null,
+  "elapsed_seconds": 21725.976583003998,
+  "output_tokens": 3509110,
+  "input_tokens": 1183317461,
+  "uncertain_reserved_output_tokens": 49152,
+  "substrate_steps": 8754,
+  "complete": false,
+  "nostop": {
+    "tool_choice": "required",
+    "signalled": false,
+    "early_stops": [],
+    "spending_cap": false
+  },
+  "shared_work": {
+    "volume": "scalemas-a991f4032475-work",
+    "submission": "official/shared/ivanceras__svgbob.6d00ad9/submission.tar.gz",
+    "export_error": null
+  },
+  "private_work": {
+    "reference_only": true,
+    "agents": [
+      {
+        "agent": 0,
+        "volume": "scalemas-a991f4032475-mywork-0",
+        "submission": "official/private/agent_0/ivanceras__svgbob.6d00ad9/submission.tar.gz"
+      },
+      {
+        "agent": 1,
+        "volume": "scalemas-a991f4032475-mywork-1",
+        "submission": "official/private/agent_1/ivanceras__svgbob.6d00ad9/submission.tar.gz"
+      },
+      {
+        "agent": 2,
+        "volume": "scalemas-a991f4032475-mywork-2",
+        "submission": "official/private/agent_2/ivanceras__svgbob.6d00ad9/submission.tar.gz"
+      },
+      {
+        "agent": 3,
+        "volume": "scalemas-a991f4032475-mywork-3",
+        "submission": "official/private/agent_3/ivanceras__svgbob.6d00ad9/submission.tar.gz"
+      }
+    ]
+  }
+}
+[sm] sm6_svgbob run rc=2 2026-11-28T08:27:26Z
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s][AFetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1581.26it/s]
+Evaluating: 100%|███████████████████████████████████████████████████| 1/1 [49:12<00:00, 2952.93s/it]                                                                                                    
+              Evaluation Summary               
+ Instance                   Score  Comment     
+ ivanceras__svgbob.6d00ad9     61  472 tests   
+ Average                       61  1 instances 
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s][AFetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1460.67it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.06s/it]                                                                                                    
+                   Evaluation Summary                    
+ Instance                   Score  Comment               
+ ivanceras__svgbob.6d00ad9      0  ERROR: compile_failed 
+ Average                        0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s][AFetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1328.57it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.04s/it]                                                                                                    
+                   Evaluation Summary                    
+ Instance                   Score  Comment               
+ ivanceras__svgbob.6d00ad9      0  ERROR: compile_failed 
+ Average                        0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s][AFetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1374.39it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.05s/it]                                                                                                    
+                   Evaluation Summary                    
+ Instance                   Score  Comment               
+ ivanceras__svgbob.6d00ad9      0  ERROR: compile_failed 
+ Average                        0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s][AFetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1400.08it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.04s/it]                                                                                                    
+                   Evaluation Summary                    
+ Instance                   Score  Comment               
+ ivanceras__svgbob.6d00ad9      0  ERROR: compile_failed 
+ Average                        0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+{
+  "mode": "shared_work",
+  "shared": {
+    "exists": true,
+    "instance": "ivanceras__svgbob.6d00ad9",
+    "to_evaluate": [],
+    "error_code": null,
+    "score": 0.6059322033898306,
+    "n_tests": 472,
+    "n_resolved": 286,
+    "missing": {},
+    "not_run": {},
+    "n_system_errors": 0,
+    "n_unlisted": 0,
+    "package_score": 0.6059322033898306,
+    "unevaluated": [],
+    "test_branch_errors": {},
+    "invalid": null,
+    "programbench": "1.2.5",
+    "image_tag": "task_cleanroom_v6",
+    "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+    "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+    "docker_cpus": 10
+  },
+  "score": 0.6059322033898306,
+  "complete": true,
+  "agents": {},
+  "expected_agents": null,
+  "valid_agents": null,
+  "best_of_n": null,
+  "mean_score": null,
+  "best_valid_partial": null,
+  "selection": "one team submission: the shared /work when the run ended (no best-of-N)",
+  "private_final": {
+    "agent_0": {
+      "exists": true,
+      "instance": "ivanceras__svgbob.6d00ad9",
+      "to_evaluate": [
+        "1b6f0d2f3f1f",
+        "bbc3caab3762"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 472,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "1b6f0d2f3f1f": {
+          "compile_failed": 80
+        },
+        "bbc3caab3762": {
+          "compile_failed": 392
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_1": {
+      "exists": true,
+      "instance": "ivanceras__svgbob.6d00ad9",
+      "to_evaluate": [
+        "1b6f0d2f3f1f",
+        "bbc3caab3762"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 472,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "1b6f0d2f3f1f": {
+          "compile_failed": 80
+        },
+        "bbc3caab3762": {
+          "compile_failed": 392
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_2": {
+      "exists": true,
+      "instance": "ivanceras__svgbob.6d00ad9",
+      "to_evaluate": [
+        "1b6f0d2f3f1f",
+        "bbc3caab3762"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 472,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "1b6f0d2f3f1f": {
+          "compile_failed": 80
+        },
+        "bbc3caab3762": {
+          "compile_failed": 392
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_3": {
+      "exists": true,
+      "instance": "ivanceras__svgbob.6d00ad9",
+      "to_evaluate": [
+        "1b6f0d2f3f1f",
+        "bbc3caab3762"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 472,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "1b6f0d2f3f1f": {
+          "compile_failed": 80
+        },
+        "bbc3caab3762": {
+          "compile_failed": 392
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    }
+  },
+  "private_n_valid": 4,
+  "private_expected": 4,
+  "private_max": 0.0,
+  "private_mean": 0.0,
+  "private_note": "reference only: each agent's /mywork at the end; not submitted, not the score"
+}
+[sm] sm6_svgbob done run_rc=2 score_rc=0 2026-11-28T09:16:49Z

@@ -1,0 +1,285 @@
+{
+  "mode": "shared_work",
+  "shared": {
+    "exists": true,
+    "instance": "paradigmxyz__solar.5190d0e",
+    "to_evaluate": [],
+    "error_code": null,
+    "score": 0.5798786653185035,
+    "n_tests": 1978,
+    "n_resolved": 1147,
+    "missing": {},
+    "not_run": {},
+    "n_system_errors": 0,
+    "n_unlisted": 0,
+    "package_score": 0.5798786653185035,
+    "unevaluated": [],
+    "test_branch_errors": {},
+    "invalid": null,
+    "programbench": "1.2.5",
+    "image_tag": "task_cleanroom_v6",
+    "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+    "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+    "docker_cpus": 10
+  },
+  "score": 0.5798786653185035,
+  "complete": true,
+  "agents": {},
+  "expected_agents": null,
+  "valid_agents": null,
+  "best_of_n": null,
+  "mean_score": null,
+  "best_valid_partial": null,
+  "selection": "one team submission: the shared /work when the run ended (no best-of-N)",
+  "private_final": {
+    "agent_0": {
+      "exists": true,
+      "instance": "paradigmxyz__solar.5190d0e",
+      "to_evaluate": [
+        "69f0eeebd3b8",
+        "9002b036e2c3",
+        "1fced6989730",
+        "a115183849a2",
+        "dc2dc640fac2",
+        "5e812627cc20",
+        "c554a726e6b2",
+        "0ebfcf42b344",
+        "997febfd6666",
+        "e5ef4554e2bc"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 1978,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "0ebfcf42b344": {
+          "compile_failed": 15
+        },
+        "1fced6989730": {
+          "compile_failed": 1207
+        },
+        "5e812627cc20": {
+          "compile_failed": 36
+        },
+        "69f0eeebd3b8": {
+          "compile_failed": 127
+        },
+        "9002b036e2c3": {
+          "compile_failed": 320
+        },
+        "997febfd6666": {
+          "compile_failed": 157
+        },
+        "c554a726e6b2": {
+          "compile_failed": 9
+        },
+        "dc2dc640fac2": {
+          "compile_failed": 2
+        },
+        "e5ef4554e2bc": {
+          "compile_failed": 105
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_1": {
+      "exists": true,
+      "instance": "paradigmxyz__solar.5190d0e",
+      "to_evaluate": [
+        "69f0eeebd3b8",
+        "9002b036e2c3",
+        "1fced6989730",
+        "a115183849a2",
+        "dc2dc640fac2",
+        "5e812627cc20",
+        "c554a726e6b2",
+        "0ebfcf42b344",
+        "997febfd6666",
+        "e5ef4554e2bc"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 1978,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "0ebfcf42b344": {
+          "compile_failed": 15
+        },
+        "1fced6989730": {
+          "compile_failed": 1207
+        },
+        "5e812627cc20": {
+          "compile_failed": 36
+        },
+        "69f0eeebd3b8": {
+          "compile_failed": 127
+        },
+        "9002b036e2c3": {
+          "compile_failed": 320
+        },
+        "997febfd6666": {
+          "compile_failed": 157
+        },
+        "c554a726e6b2": {
+          "compile_failed": 9
+        },
+        "dc2dc640fac2": {
+          "compile_failed": 2
+        },
+        "e5ef4554e2bc": {
+          "compile_failed": 105
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_2": {
+      "exists": true,
+      "instance": "paradigmxyz__solar.5190d0e",
+      "to_evaluate": [
+        "69f0eeebd3b8",
+        "9002b036e2c3",
+        "1fced6989730",
+        "a115183849a2",
+        "dc2dc640fac2",
+        "5e812627cc20",
+        "c554a726e6b2",
+        "0ebfcf42b344",
+        "997febfd6666",
+        "e5ef4554e2bc"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 1978,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "0ebfcf42b344": {
+          "compile_failed": 15
+        },
+        "1fced6989730": {
+          "compile_failed": 1207
+        },
+        "5e812627cc20": {
+          "compile_failed": 36
+        },
+        "69f0eeebd3b8": {
+          "compile_failed": 127
+        },
+        "9002b036e2c3": {
+          "compile_failed": 320
+        },
+        "997febfd6666": {
+          "compile_failed": 157
+        },
+        "c554a726e6b2": {
+          "compile_failed": 9
+        },
+        "dc2dc640fac2": {
+          "compile_failed": 2
+        },
+        "e5ef4554e2bc": {
+          "compile_failed": 105
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_3": {
+      "exists": true,
+      "instance": "paradigmxyz__solar.5190d0e",
+      "to_evaluate": [
+        "69f0eeebd3b8",
+        "9002b036e2c3",
+        "1fced6989730",
+        "a115183849a2",
+        "dc2dc640fac2",
+        "5e812627cc20",
+        "c554a726e6b2",
+        "0ebfcf42b344",
+        "997febfd6666",
+        "e5ef4554e2bc"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 1978,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "0ebfcf42b344": {
+          "compile_failed": 15
+        },
+        "1fced6989730": {
+          "compile_failed": 1207
+        },
+        "5e812627cc20": {
+          "compile_failed": 36
+        },
+        "69f0eeebd3b8": {
+          "compile_failed": 127
+        },
+        "9002b036e2c3": {
+          "compile_failed": 320
+        },
+        "997febfd6666": {
+          "compile_failed": 157
+        },
+        "c554a726e6b2": {
+          "compile_failed": 9
+        },
+        "dc2dc640fac2": {
+          "compile_failed": 2
+        },
+        "e5ef4554e2bc": {
+          "compile_failed": 105
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    }
+  },
+  "private_n_valid": 4,
+  "private_expected": 4,
+  "private_max": 0.0,
+  "private_mean": 0.0,
+  "private_note": "reference only: each agent's /mywork at the end; not submitted, not the score"
+}

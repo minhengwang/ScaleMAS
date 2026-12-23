@@ -1,0 +1,433 @@
+[sm] sm5_csview start 2026-11-28T02:18:58Z task=wfxr__csview.8ac4de0 cpus=32-41 flags=--paper-prompt --round-decay --nostop --shared-work --private-work --compact --compact-at 200000
+{
+  "agents": [
+    {
+      "agent": 0,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 2824,
+      "calls": 2928,
+      "nostop": {
+        "nocall": 104,
+        "backoffs": 80,
+        "backoff_s": 8645.5,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 7,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 1,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 1781,
+      "calls": 1897,
+      "nostop": {
+        "nocall": 116,
+        "backoffs": 97,
+        "backoff_s": 10947.8,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 6,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 2,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 636,
+      "calls": 804,
+      "nostop": {
+        "nocall": 168,
+        "backoffs": 153,
+        "backoff_s": 17538.1,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 2,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 3,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 150,
+      "calls": 330,
+      "nostop": {
+        "nocall": 180,
+        "backoffs": 168,
+        "backoff_s": 19303.2,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 1,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    }
+  ],
+  "error": null,
+  "cleanup_errors": [],
+  "dollar_budget": null,
+  "elapsed_seconds": 21602.214789628983,
+  "output_tokens": 2427815,
+  "input_tokens": 738788607,
+  "uncertain_reserved_output_tokens": 0,
+  "substrate_steps": 5391,
+  "complete": true,
+  "nostop": {
+    "tool_choice": "required",
+    "signalled": false,
+    "early_stops": [],
+    "spending_cap": false
+  },
+  "shared_work": {
+    "volume": "scalemas-601f183b8dcc-work",
+    "submission": "official/shared/wfxr__csview.8ac4de0/submission.tar.gz",
+    "export_error": null
+  },
+  "private_work": {
+    "reference_only": true,
+    "agents": [
+      {
+        "agent": 0,
+        "volume": "scalemas-601f183b8dcc-mywork-0",
+        "submission": "official/private/agent_0/wfxr__csview.8ac4de0/submission.tar.gz"
+      },
+      {
+        "agent": 1,
+        "volume": "scalemas-601f183b8dcc-mywork-1",
+        "submission": "official/private/agent_1/wfxr__csview.8ac4de0/submission.tar.gz"
+      },
+      {
+        "agent": 2,
+        "volume": "scalemas-601f183b8dcc-mywork-2",
+        "submission": "official/private/agent_2/wfxr__csview.8ac4de0/submission.tar.gz"
+      },
+      {
+        "agent": 3,
+        "volume": "scalemas-601f183b8dcc-mywork-3",
+        "submission": "official/private/agent_3/wfxr__csview.8ac4de0/submission.tar.gz"
+      }
+    ]
+  }
+}
+[sm] sm5_csview run rc=0 2026-11-28T08:19:05Z
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s][AFetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1814.49it/s]
+                                                                                                    [wfxr__csview.8ac4de0] branch efa8c407dbe3: attempt failed (results_read_failed); retrying (1 left)
+Evaluating:   0%|                                                             | 0/1 [00:25<?, ?it/s]                                                                                                    [wfxr__csview.8ac4de0] branch efa8c407dbe3 failed (results_read_failed), continuing with remaining branches
+Evaluating:   0%|                                                             | 0/1 [00:27<?, ?it/s]Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:42<00:00, 42.08s/it]                                                                                                    
+                               Evaluation Summary                               
+ Instance              Score  Comment                                           
+ wfxr__csview.8ac4de0    100  ERRORS: BRANCH: efa8c407dbe3: results_read_failed 
+ Average                 100  1 instances                                       
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s][AFetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2227.46it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.13s/it]                                                                                                    
+                 Evaluation Summary                 
+ Instance              Score  Comment               
+ wfxr__csview.8ac4de0      0  ERROR: compile_failed 
+ Average                   0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s][AFetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1767.68it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.14s/it]                                                                                                    
+                 Evaluation Summary                 
+ Instance              Score  Comment               
+ wfxr__csview.8ac4de0      0  ERROR: compile_failed 
+ Average                   0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s][AFetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1774.16it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.09s/it]                                                                                                    
+                 Evaluation Summary                 
+ Instance              Score  Comment               
+ wfxr__csview.8ac4de0      0  ERROR: compile_failed 
+ Average                   0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s][AFetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1917.06it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.11s/it]                                                                                                    
+                 Evaluation Summary                 
+ Instance              Score  Comment               
+ wfxr__csview.8ac4de0      0  ERROR: compile_failed 
+ Average                   0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+{
+  "mode": "shared_work",
+  "shared": {
+    "exists": true,
+    "instance": "wfxr__csview.8ac4de0",
+    "to_evaluate": [
+      "efa8c407dbe3"
+    ],
+    "error_code": null,
+    "score": null,
+    "n_tests": 335,
+    "n_resolved": 334,
+    "missing": {},
+    "not_run": {},
+    "n_system_errors": 0,
+    "n_unlisted": 0,
+    "package_score": 0.9970149253731343,
+    "unevaluated": [],
+    "test_branch_errors": {
+      "efa8c407dbe3": [
+        {
+          "code": "results_read_failed",
+          "details": "Error response from daemon: Could not find the file /workspace/eval/results.xml in container 0a556fefe57983a987881f275fa041a74ffbfaff92de02888119a5af4c632580",
+          "test_run": {
+            "returncode": 0,
+            "timed_out": false
+          }
+        }
+      ]
+    },
+    "invalid": "evaluation error on branch efa8c407dbe3: results_read_failed",
+    "programbench": "1.2.5",
+    "image_tag": "task_cleanroom_v6",
+    "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+    "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+    "docker_cpus": 10
+  },
+  "score": null,
+  "complete": false,
+  "agents": {},
+  "expected_agents": null,
+  "valid_agents": null,
+  "best_of_n": null,
+  "mean_score": null,
+  "best_valid_partial": null,
+  "selection": "one team submission: the shared /work when the run ended (no best-of-N)",
+  "private_final": {
+    "agent_0": {
+      "exists": true,
+      "instance": "wfxr__csview.8ac4de0",
+      "to_evaluate": [
+        "a7a2f5f083bf",
+        "d31025219260",
+        "65af426d9fb3",
+        "efa8c407dbe3",
+        "9ec117cda36f",
+        "b3b22ece5568",
+        "5f4759b87816"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 335,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "5f4759b87816": {
+          "compile_failed": 14
+        },
+        "65af426d9fb3": {
+          "compile_failed": 22
+        },
+        "9ec117cda36f": {
+          "compile_failed": 35
+        },
+        "a7a2f5f083bf": {
+          "compile_failed": 105
+        },
+        "b3b22ece5568": {
+          "compile_failed": 6
+        },
+        "d31025219260": {
+          "compile_failed": 153
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_1": {
+      "exists": true,
+      "instance": "wfxr__csview.8ac4de0",
+      "to_evaluate": [
+        "a7a2f5f083bf",
+        "d31025219260",
+        "65af426d9fb3",
+        "efa8c407dbe3",
+        "9ec117cda36f",
+        "b3b22ece5568",
+        "5f4759b87816"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 335,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "5f4759b87816": {
+          "compile_failed": 14
+        },
+        "65af426d9fb3": {
+          "compile_failed": 22
+        },
+        "9ec117cda36f": {
+          "compile_failed": 35
+        },
+        "a7a2f5f083bf": {
+          "compile_failed": 105
+        },
+        "b3b22ece5568": {
+          "compile_failed": 6
+        },
+        "d31025219260": {
+          "compile_failed": 153
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_2": {
+      "exists": true,
+      "instance": "wfxr__csview.8ac4de0",
+      "to_evaluate": [
+        "a7a2f5f083bf",
+        "d31025219260",
+        "65af426d9fb3",
+        "efa8c407dbe3",
+        "9ec117cda36f",
+        "b3b22ece5568",
+        "5f4759b87816"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 335,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "5f4759b87816": {
+          "compile_failed": 14
+        },
+        "65af426d9fb3": {
+          "compile_failed": 22
+        },
+        "9ec117cda36f": {
+          "compile_failed": 35
+        },
+        "a7a2f5f083bf": {
+          "compile_failed": 105
+        },
+        "b3b22ece5568": {
+          "compile_failed": 6
+        },
+        "d31025219260": {
+          "compile_failed": 153
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_3": {
+      "exists": true,
+      "instance": "wfxr__csview.8ac4de0",
+      "to_evaluate": [
+        "a7a2f5f083bf",
+        "d31025219260",
+        "65af426d9fb3",
+        "efa8c407dbe3",
+        "9ec117cda36f",
+        "b3b22ece5568",
+        "5f4759b87816"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 335,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "5f4759b87816": {
+          "compile_failed": 14
+        },
+        "65af426d9fb3": {
+          "compile_failed": 22
+        },
+        "9ec117cda36f": {
+          "compile_failed": 35
+        },
+        "a7a2f5f083bf": {
+          "compile_failed": 105
+        },
+        "b3b22ece5568": {
+          "compile_failed": 6
+        },
+        "d31025219260": {
+          "compile_failed": 153
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    }
+  },
+  "private_n_valid": 4,
+  "private_expected": 4,
+  "private_max": 0.0,
+  "private_mean": 0.0,
+  "private_note": "reference only: each agent's /mywork at the end; not submitted, not the score"
+}
+[sm] sm5_csview done run_rc=0 score_rc=2 2026-11-28T08:19:58Z

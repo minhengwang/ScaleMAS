@@ -1,0 +1,508 @@
+[sm] sm5_deptree start 2026-11-28T02:17:58Z task=gabotechs__dep-tree.60a95a2 cpus=2-11 flags=--paper-prompt --round-decay --nostop --shared-work --private-work --compact --compact-at 200000
+{
+  "agents": [
+    {
+      "agent": 0,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "actions": 5448,
+      "calls": 5483,
+      "nostop": {
+        "nocall": 35,
+        "backoffs": 10,
+        "backoff_s": 630.0,
+        "api_retries": 1
+      },
+      "compaction": {
+        "compactions": 12,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 1,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 1682,
+      "calls": 1819,
+      "nostop": {
+        "nocall": 137,
+        "backoffs": 110,
+        "backoff_s": 11811.9,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 9,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 2,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 3026,
+      "calls": 3132,
+      "nostop": {
+        "nocall": 106,
+        "backoffs": 69,
+        "backoff_s": 7090.0,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 9,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 3,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "actions": 175,
+      "calls": 340,
+      "nostop": {
+        "nocall": 165,
+        "backoffs": 159,
+        "backoff_s": 18630.0,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 1,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    }
+  ],
+  "error": null,
+  "cleanup_errors": [],
+  "dollar_budget": null,
+  "elapsed_seconds": 21604.12708568573,
+  "output_tokens": 3460087,
+  "input_tokens": 1406663291,
+  "uncertain_reserved_output_tokens": 49152,
+  "substrate_steps": 10331,
+  "complete": true,
+  "nostop": {
+    "tool_choice": "required",
+    "signalled": false,
+    "early_stops": [],
+    "spending_cap": false
+  },
+  "shared_work": {
+    "volume": "scalemas-56073e1e390a-work",
+    "submission": "official/shared/gabotechs__dep-tree.60a95a2/submission.tar.gz",
+    "export_error": null
+  },
+  "private_work": {
+    "reference_only": true,
+    "agents": [
+      {
+        "agent": 0,
+        "volume": "scalemas-56073e1e390a-mywork-0",
+        "submission": "official/private/agent_0/gabotechs__dep-tree.60a95a2/submission.tar.gz"
+      },
+      {
+        "agent": 1,
+        "volume": "scalemas-56073e1e390a-mywork-1",
+        "submission": "official/private/agent_1/gabotechs__dep-tree.60a95a2/submission.tar.gz"
+      },
+      {
+        "agent": 2,
+        "volume": "scalemas-56073e1e390a-mywork-2",
+        "submission": "official/private/agent_2/gabotechs__dep-tree.60a95a2/submission.tar.gz"
+      },
+      {
+        "agent": 3,
+        "volume": "scalemas-56073e1e390a-mywork-3",
+        "submission": "official/private/agent_3/gabotechs__dep-tree.60a95a2/submission.tar.gz"
+      }
+    ]
+  }
+}
+[sm] sm5_deptree run rc=0 2026-11-28T08:18:08Z
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s][AFetching 14 files: 100%|██████████| 14/14 [00:00<00:00, 1861.18it/s]
+Evaluating: 100%|████████████████████████████████████████████████████| 1/1 [03:16<00:00, 196.25s/it]                                                                                                    
+               Evaluation Summary                
+ Instance                     Score  Comment     
+ gabotechs__dep-tree.60a95a2     82  865 tests   
+ Average                         82  1 instances 
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s][AFetching 14 files: 100%|██████████| 14/14 [00:00<00:00, 1832.60it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.59s/it]                                                                                                    
+                    Evaluation Summary                     
+ Instance                     Score  Comment               
+ gabotechs__dep-tree.60a95a2      0  ERROR: compile_failed 
+ Average                          0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s][AFetching 14 files: 100%|██████████| 14/14 [00:00<00:00, 1975.92it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.60s/it]                                                                                                    
+                    Evaluation Summary                     
+ Instance                     Score  Comment               
+ gabotechs__dep-tree.60a95a2      0  ERROR: compile_failed 
+ Average                          0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s][AFetching 14 files: 100%|██████████| 14/14 [00:00<00:00, 1807.50it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.62s/it]                                                                                                    
+                    Evaluation Summary                     
+ Instance                     Score  Comment               
+ gabotechs__dep-tree.60a95a2      0  ERROR: compile_failed 
+ Average                          0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s][AFetching 14 files: 100%|██████████| 14/14 [00:00<00:00, 1837.53it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.56s/it]                                                                                                    
+                    Evaluation Summary                     
+ Instance                     Score  Comment               
+ gabotechs__dep-tree.60a95a2      0  ERROR: compile_failed 
+ Average                          0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+{
+  "mode": "shared_work",
+  "shared": {
+    "exists": true,
+    "instance": "gabotechs__dep-tree.60a95a2",
+    "to_evaluate": [],
+    "error_code": null,
+    "score": 0.8219653179190751,
+    "n_tests": 865,
+    "n_resolved": 711,
+    "missing": {},
+    "not_run": {},
+    "n_system_errors": 0,
+    "n_unlisted": 0,
+    "package_score": 0.8219653179190751,
+    "unevaluated": [],
+    "test_branch_errors": {},
+    "invalid": null,
+    "programbench": "1.2.5",
+    "image_tag": "task_cleanroom_v6",
+    "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+    "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+    "docker_cpus": 10
+  },
+  "score": 0.8219653179190751,
+  "complete": true,
+  "agents": {},
+  "expected_agents": null,
+  "valid_agents": null,
+  "best_of_n": null,
+  "mean_score": null,
+  "best_valid_partial": null,
+  "selection": "one team submission: the shared /work when the run ended (no best-of-N)",
+  "private_final": {
+    "agent_0": {
+      "exists": true,
+      "instance": "gabotechs__dep-tree.60a95a2",
+      "to_evaluate": [
+        "6c819f915c59",
+        "3d3e605d0ecc",
+        "d8c6aef9c7ad",
+        "1098390593cf",
+        "716671b257f5",
+        "1ee06c263638",
+        "d82d47f23489",
+        "dfcbea8e13e1",
+        "6538a15afa48",
+        "4f44fcd623d2",
+        "68992bed8346",
+        "1f6b19e7ed88"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 865,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "1098390593cf": {
+          "compile_failed": 16
+        },
+        "1ee06c263638": {
+          "compile_failed": 19
+        },
+        "1f6b19e7ed88": {
+          "compile_failed": 23
+        },
+        "3d3e605d0ecc": {
+          "compile_failed": 289
+        },
+        "4f44fcd623d2": {
+          "compile_failed": 18
+        },
+        "6538a15afa48": {
+          "compile_failed": 7
+        },
+        "68992bed8346": {
+          "compile_failed": 11
+        },
+        "6c819f915c59": {
+          "compile_failed": 111
+        },
+        "716671b257f5": {
+          "compile_failed": 3
+        },
+        "d82d47f23489": {
+          "compile_failed": 7
+        },
+        "d8c6aef9c7ad": {
+          "compile_failed": 337
+        },
+        "dfcbea8e13e1": {
+          "compile_failed": 24
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_1": {
+      "exists": true,
+      "instance": "gabotechs__dep-tree.60a95a2",
+      "to_evaluate": [
+        "6c819f915c59",
+        "3d3e605d0ecc",
+        "d8c6aef9c7ad",
+        "1098390593cf",
+        "716671b257f5",
+        "1ee06c263638",
+        "d82d47f23489",
+        "dfcbea8e13e1",
+        "6538a15afa48",
+        "4f44fcd623d2",
+        "68992bed8346",
+        "1f6b19e7ed88"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 865,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "1098390593cf": {
+          "compile_failed": 16
+        },
+        "1ee06c263638": {
+          "compile_failed": 19
+        },
+        "1f6b19e7ed88": {
+          "compile_failed": 23
+        },
+        "3d3e605d0ecc": {
+          "compile_failed": 289
+        },
+        "4f44fcd623d2": {
+          "compile_failed": 18
+        },
+        "6538a15afa48": {
+          "compile_failed": 7
+        },
+        "68992bed8346": {
+          "compile_failed": 11
+        },
+        "6c819f915c59": {
+          "compile_failed": 111
+        },
+        "716671b257f5": {
+          "compile_failed": 3
+        },
+        "d82d47f23489": {
+          "compile_failed": 7
+        },
+        "d8c6aef9c7ad": {
+          "compile_failed": 337
+        },
+        "dfcbea8e13e1": {
+          "compile_failed": 24
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_2": {
+      "exists": true,
+      "instance": "gabotechs__dep-tree.60a95a2",
+      "to_evaluate": [
+        "6c819f915c59",
+        "3d3e605d0ecc",
+        "d8c6aef9c7ad",
+        "1098390593cf",
+        "716671b257f5",
+        "1ee06c263638",
+        "d82d47f23489",
+        "dfcbea8e13e1",
+        "6538a15afa48",
+        "4f44fcd623d2",
+        "68992bed8346",
+        "1f6b19e7ed88"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 865,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "1098390593cf": {
+          "compile_failed": 16
+        },
+        "1ee06c263638": {
+          "compile_failed": 19
+        },
+        "1f6b19e7ed88": {
+          "compile_failed": 23
+        },
+        "3d3e605d0ecc": {
+          "compile_failed": 289
+        },
+        "4f44fcd623d2": {
+          "compile_failed": 18
+        },
+        "6538a15afa48": {
+          "compile_failed": 7
+        },
+        "68992bed8346": {
+          "compile_failed": 11
+        },
+        "6c819f915c59": {
+          "compile_failed": 111
+        },
+        "716671b257f5": {
+          "compile_failed": 3
+        },
+        "d82d47f23489": {
+          "compile_failed": 7
+        },
+        "d8c6aef9c7ad": {
+          "compile_failed": 337
+        },
+        "dfcbea8e13e1": {
+          "compile_failed": 24
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_3": {
+      "exists": true,
+      "instance": "gabotechs__dep-tree.60a95a2",
+      "to_evaluate": [
+        "6c819f915c59",
+        "3d3e605d0ecc",
+        "d8c6aef9c7ad",
+        "1098390593cf",
+        "716671b257f5",
+        "1ee06c263638",
+        "d82d47f23489",
+        "dfcbea8e13e1",
+        "6538a15afa48",
+        "4f44fcd623d2",
+        "68992bed8346",
+        "1f6b19e7ed88"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 865,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "1098390593cf": {
+          "compile_failed": 16
+        },
+        "1ee06c263638": {
+          "compile_failed": 19
+        },
+        "1f6b19e7ed88": {
+          "compile_failed": 23
+        },
+        "3d3e605d0ecc": {
+          "compile_failed": 289
+        },
+        "4f44fcd623d2": {
+          "compile_failed": 18
+        },
+        "6538a15afa48": {
+          "compile_failed": 7
+        },
+        "68992bed8346": {
+          "compile_failed": 11
+        },
+        "6c819f915c59": {
+          "compile_failed": 111
+        },
+        "716671b257f5": {
+          "compile_failed": 3
+        },
+        "d82d47f23489": {
+          "compile_failed": 7
+        },
+        "d8c6aef9c7ad": {
+          "compile_failed": 337
+        },
+        "dfcbea8e13e1": {
+          "compile_failed": 24
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    }
+  },
+  "private_n_valid": 4,
+  "private_expected": 4,
+  "private_max": 0.0,
+  "private_mean": 0.0,
+  "private_note": "reference only: each agent's /mywork at the end; not submitted, not the score"
+}
+[sm] sm5_deptree done run_rc=0 score_rc=0 2026-11-28T08:21:37Z

@@ -1,0 +1,237 @@
+{
+  "mode": "shared_work",
+  "shared": {
+    "exists": true,
+    "instance": "go-critic__go-critic.9aea378",
+    "to_evaluate": [],
+    "error_code": null,
+    "score": 0.768762677484787,
+    "n_tests": 493,
+    "n_resolved": 379,
+    "missing": {},
+    "not_run": {},
+    "n_system_errors": 0,
+    "n_unlisted": 0,
+    "package_score": 0.768762677484787,
+    "unevaluated": [],
+    "test_branch_errors": {},
+    "invalid": null,
+    "programbench": "1.2.5",
+    "image_tag": "task_cleanroom_v6",
+    "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+    "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+    "docker_cpus": 10
+  },
+  "score": 0.768762677484787,
+  "complete": true,
+  "agents": {},
+  "expected_agents": null,
+  "valid_agents": null,
+  "best_of_n": null,
+  "mean_score": null,
+  "best_valid_partial": null,
+  "selection": "one team submission: the shared /work when the run ended (no best-of-N)",
+  "private_final": {
+    "agent_0": {
+      "exists": true,
+      "instance": "go-critic__go-critic.9aea378",
+      "to_evaluate": [
+        "bfd3ff740f11",
+        "636498dd2a27",
+        "bf46e18014db",
+        "6d893e73b902",
+        "b1bf58f29ae0",
+        "a5862095b119",
+        "ec1048831c4c",
+        "8204afd4d079",
+        "59fb3954d423",
+        "cd65d12246f2"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 493,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "636498dd2a27": {
+          "compile_failed": 366
+        },
+        "b1bf58f29ae0": {
+          "compile_failed": 5
+        },
+        "bfd3ff740f11": {
+          "compile_failed": 116
+        },
+        "cd65d12246f2": {
+          "compile_failed": 2
+        },
+        "ec1048831c4c": {
+          "compile_failed": 4
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_1": {
+      "exists": true,
+      "instance": "go-critic__go-critic.9aea378",
+      "to_evaluate": [
+        "bfd3ff740f11",
+        "636498dd2a27",
+        "bf46e18014db",
+        "6d893e73b902",
+        "b1bf58f29ae0",
+        "a5862095b119",
+        "ec1048831c4c",
+        "8204afd4d079",
+        "59fb3954d423",
+        "cd65d12246f2"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 493,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "636498dd2a27": {
+          "compile_failed": 366
+        },
+        "b1bf58f29ae0": {
+          "compile_failed": 5
+        },
+        "bfd3ff740f11": {
+          "compile_failed": 116
+        },
+        "cd65d12246f2": {
+          "compile_failed": 2
+        },
+        "ec1048831c4c": {
+          "compile_failed": 4
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_2": {
+      "exists": true,
+      "instance": "go-critic__go-critic.9aea378",
+      "to_evaluate": [
+        "bfd3ff740f11",
+        "636498dd2a27",
+        "bf46e18014db",
+        "6d893e73b902",
+        "b1bf58f29ae0",
+        "a5862095b119",
+        "ec1048831c4c",
+        "8204afd4d079",
+        "59fb3954d423",
+        "cd65d12246f2"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 493,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "636498dd2a27": {
+          "compile_failed": 366
+        },
+        "b1bf58f29ae0": {
+          "compile_failed": 5
+        },
+        "bfd3ff740f11": {
+          "compile_failed": 116
+        },
+        "cd65d12246f2": {
+          "compile_failed": 2
+        },
+        "ec1048831c4c": {
+          "compile_failed": 4
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_3": {
+      "exists": true,
+      "instance": "go-critic__go-critic.9aea378",
+      "to_evaluate": [
+        "bfd3ff740f11",
+        "636498dd2a27",
+        "bf46e18014db",
+        "6d893e73b902",
+        "b1bf58f29ae0",
+        "a5862095b119",
+        "ec1048831c4c",
+        "8204afd4d079",
+        "59fb3954d423",
+        "cd65d12246f2"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 493,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "636498dd2a27": {
+          "compile_failed": 366
+        },
+        "b1bf58f29ae0": {
+          "compile_failed": 5
+        },
+        "bfd3ff740f11": {
+          "compile_failed": 116
+        },
+        "cd65d12246f2": {
+          "compile_failed": 2
+        },
+        "ec1048831c4c": {
+          "compile_failed": 4
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    }
+  },
+  "private_n_valid": 4,
+  "private_expected": 4,
+  "private_max": 0.0,
+  "private_mean": 0.0,
+  "private_note": "reference only: each agent's /mywork at the end; not submitted, not the score"
+}

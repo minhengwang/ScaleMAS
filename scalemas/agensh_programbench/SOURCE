@@ -1,0 +1,6 @@
+objective.txt and delivery.txt are copied unchanged from https://github.com/microsoft/Agensh at commit
+2dae4e14a653da48549fd9aa093f834841475d6c, path tasks/programbench/prompts/ (MIT License, Copyright (c) Microsoft
+Corporation; see THIRD_PARTY_NOTICES.md).
+sha256 objective.txt 9f5fbae48e83763237d7f18bbf860bdfd944b8e46f9435f00559904f57619fd6
+sha256 delivery.txt 295f2efe4a28f551d533471b53c74f2fa8f05f016f6178c71369e282be613417
+scalemas/task_text.py applies the substitutions listed in AGENSH_SUBSTITUTIONS when it renders them.

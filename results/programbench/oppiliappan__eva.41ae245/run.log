@@ -1,0 +1,455 @@
+[sm] sm5_eva start 2026-11-28T02:18:38Z task=oppiliappan__eva.41ae245 cpus=22-31 flags=--paper-prompt --round-decay --nostop --shared-work --private-work --compact --compact-at 200000
+{
+  "agents": [
+    {
+      "agent": 0,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "error",
+      "error": "RuntimeError: Responses HTTP 400 (request not retried): {\"type\": \"invalid_request_error\", \"code\": \"invalid_prompt\", \"message\": \"Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-prompting\"}",
+      "actions": 241,
+      "calls": 253,
+      "nostop": {
+        "nocall": 12,
+        "backoffs": 5,
+        "backoff_s": 360.0,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 1,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 1,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 1432,
+      "calls": 1578,
+      "nostop": {
+        "nocall": 146,
+        "backoffs": 94,
+        "backoff_s": 9583.6,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 7,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 2,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 297,
+      "calls": 479,
+      "nostop": {
+        "nocall": 182,
+        "backoffs": 158,
+        "backoff_s": 17832.4,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 2,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 3,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 1156,
+      "calls": 1316,
+      "nostop": {
+        "nocall": 160,
+        "backoffs": 146,
+        "backoff_s": 16387.4,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 2,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    }
+  ],
+  "error": null,
+  "cleanup_errors": [],
+  "dollar_budget": null,
+  "elapsed_seconds": 21602.20263671875,
+  "output_tokens": 2500490,
+  "input_tokens": 443435184,
+  "uncertain_reserved_output_tokens": 16384,
+  "substrate_steps": 3126,
+  "complete": false,
+  "nostop": {
+    "tool_choice": "required",
+    "signalled": false,
+    "early_stops": [
+      {
+        "agent": 0,
+        "status": "error"
+      }
+    ],
+    "spending_cap": false
+  },
+  "shared_work": {
+    "volume": "scalemas-4d4bb4e17170-work",
+    "submission": "official/shared/oppiliappan__eva.41ae245/submission.tar.gz",
+    "export_error": null
+  },
+  "private_work": {
+    "reference_only": true,
+    "agents": [
+      {
+        "agent": 0,
+        "volume": "scalemas-4d4bb4e17170-mywork-0",
+        "submission": "official/private/agent_0/oppiliappan__eva.41ae245/submission.tar.gz"
+      },
+      {
+        "agent": 1,
+        "volume": "scalemas-4d4bb4e17170-mywork-1",
+        "submission": "official/private/agent_1/oppiliappan__eva.41ae245/submission.tar.gz"
+      },
+      {
+        "agent": 2,
+        "volume": "scalemas-4d4bb4e17170-mywork-2",
+        "submission": "official/private/agent_2/oppiliappan__eva.41ae245/submission.tar.gz"
+      },
+      {
+        "agent": 3,
+        "volume": "scalemas-4d4bb4e17170-mywork-3",
+        "submission": "official/private/agent_3/oppiliappan__eva.41ae245/submission.tar.gz"
+      }
+    ]
+  }
+}
+[sm] sm5_eva run rc=2 2026-11-28T08:18:45Z
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s][AFetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 1862.10it/s]
+Evaluating: 100%|████████████████████████████████████████████████████| 1/1 [03:05<00:00, 185.40s/it]                                                                                                    
+              Evaluation Summary              
+ Instance                  Score  Comment     
+ oppiliappan__eva.41ae245     94  913 tests   
+ Average                      94  1 instances 
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s][AFetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 1706.70it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.11s/it]                                                                                                    
+                   Evaluation Summary                   
+ Instance                  Score  Comment               
+ oppiliappan__eva.41ae245      0  ERROR: compile_failed 
+ Average                       0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s][AFetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 1635.03it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.10s/it]                                                                                                    
+                   Evaluation Summary                   
+ Instance                  Score  Comment               
+ oppiliappan__eva.41ae245      0  ERROR: compile_failed 
+ Average                       0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s][AFetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 1811.65it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.11s/it]                                                                                                    
+                   Evaluation Summary                   
+ Instance                  Score  Comment               
+ oppiliappan__eva.41ae245      0  ERROR: compile_failed 
+ Average                       0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s][AFetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 1697.10it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.11s/it]                                                                                                    
+                   Evaluation Summary                   
+ Instance                  Score  Comment               
+ oppiliappan__eva.41ae245      0  ERROR: compile_failed 
+ Average                       0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+{
+  "mode": "shared_work",
+  "shared": {
+    "exists": true,
+    "instance": "oppiliappan__eva.41ae245",
+    "to_evaluate": [],
+    "error_code": null,
+    "score": 0.9364731653888281,
+    "n_tests": 913,
+    "n_resolved": 855,
+    "missing": {},
+    "not_run": {},
+    "n_system_errors": 0,
+    "n_unlisted": 0,
+    "package_score": 0.9364731653888281,
+    "unevaluated": [],
+    "test_branch_errors": {},
+    "invalid": null,
+    "programbench": "1.2.5",
+    "image_tag": "task_cleanroom_v6",
+    "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+    "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+    "docker_cpus": 10
+  },
+  "score": 0.9364731653888281,
+  "complete": true,
+  "agents": {},
+  "expected_agents": null,
+  "valid_agents": null,
+  "best_of_n": null,
+  "mean_score": null,
+  "best_valid_partial": null,
+  "selection": "one team submission: the shared /work when the run ended (no best-of-N)",
+  "private_final": {
+    "agent_0": {
+      "exists": true,
+      "instance": "oppiliappan__eva.41ae245",
+      "to_evaluate": [
+        "fce1b7cdd1db",
+        "8ce46950b151",
+        "1fafe54a0e19",
+        "1bf49442732c",
+        "40e3b014d6da",
+        "1cc7e200cb0d",
+        "9e28f949c135",
+        "0a8457a001c4",
+        "622c94b18cf7"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 913,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "0a8457a001c4": {
+          "compile_failed": 152
+        },
+        "1bf49442732c": {
+          "compile_failed": 18
+        },
+        "1cc7e200cb0d": {
+          "compile_failed": 24
+        },
+        "1fafe54a0e19": {
+          "compile_failed": 307
+        },
+        "622c94b18cf7": {
+          "compile_failed": 27
+        },
+        "8ce46950b151": {
+          "compile_failed": 195
+        },
+        "9e28f949c135": {
+          "compile_failed": 7
+        },
+        "fce1b7cdd1db": {
+          "compile_failed": 183
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_1": {
+      "exists": true,
+      "instance": "oppiliappan__eva.41ae245",
+      "to_evaluate": [
+        "fce1b7cdd1db",
+        "8ce46950b151",
+        "1fafe54a0e19",
+        "1bf49442732c",
+        "40e3b014d6da",
+        "1cc7e200cb0d",
+        "9e28f949c135",
+        "0a8457a001c4",
+        "622c94b18cf7"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 913,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "0a8457a001c4": {
+          "compile_failed": 152
+        },
+        "1bf49442732c": {
+          "compile_failed": 18
+        },
+        "1cc7e200cb0d": {
+          "compile_failed": 24
+        },
+        "1fafe54a0e19": {
+          "compile_failed": 307
+        },
+        "622c94b18cf7": {
+          "compile_failed": 27
+        },
+        "8ce46950b151": {
+          "compile_failed": 195
+        },
+        "9e28f949c135": {
+          "compile_failed": 7
+        },
+        "fce1b7cdd1db": {
+          "compile_failed": 183
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_2": {
+      "exists": true,
+      "instance": "oppiliappan__eva.41ae245",
+      "to_evaluate": [
+        "fce1b7cdd1db",
+        "8ce46950b151",
+        "1fafe54a0e19",
+        "1bf49442732c",
+        "40e3b014d6da",
+        "1cc7e200cb0d",
+        "9e28f949c135",
+        "0a8457a001c4",
+        "622c94b18cf7"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 913,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "0a8457a001c4": {
+          "compile_failed": 152
+        },
+        "1bf49442732c": {
+          "compile_failed": 18
+        },
+        "1cc7e200cb0d": {
+          "compile_failed": 24
+        },
+        "1fafe54a0e19": {
+          "compile_failed": 307
+        },
+        "622c94b18cf7": {
+          "compile_failed": 27
+        },
+        "8ce46950b151": {
+          "compile_failed": 195
+        },
+        "9e28f949c135": {
+          "compile_failed": 7
+        },
+        "fce1b7cdd1db": {
+          "compile_failed": 183
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_3": {
+      "exists": true,
+      "instance": "oppiliappan__eva.41ae245",
+      "to_evaluate": [
+        "fce1b7cdd1db",
+        "8ce46950b151",
+        "1fafe54a0e19",
+        "1bf49442732c",
+        "40e3b014d6da",
+        "1cc7e200cb0d",
+        "9e28f949c135",
+        "0a8457a001c4",
+        "622c94b18cf7"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 913,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "0a8457a001c4": {
+          "compile_failed": 152
+        },
+        "1bf49442732c": {
+          "compile_failed": 18
+        },
+        "1cc7e200cb0d": {
+          "compile_failed": 24
+        },
+        "1fafe54a0e19": {
+          "compile_failed": 307
+        },
+        "622c94b18cf7": {
+          "compile_failed": 27
+        },
+        "8ce46950b151": {
+          "compile_failed": 195
+        },
+        "9e28f949c135": {
+          "compile_failed": 7
+        },
+        "fce1b7cdd1db": {
+          "compile_failed": 183
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    }
+  },
+  "private_n_valid": 4,
+  "private_expected": 4,
+  "private_max": 0.0,
+  "private_mean": 0.0,
+  "private_note": "reference only: each agent's /mywork at the end; not submitted, not the score"
+}
+[sm] sm5_eva done run_rc=2 score_rc=0 2026-11-28T08:22:01Z

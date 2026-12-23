@@ -1,0 +1,14 @@
+# Our ProgramBench eval set: 10 instances (programbench 1.2.5). One instance id and its group per line.
+# group dev:     the 4 tasks we develop and diagnose on.
+# group random:  4 tasks drawn at random from ProgramBench, never used to tune prompts or code.
+# group random2: 2 more tasks drawn at random on 2026-11-19 from the remaining instances (seed 20261119).
+arq5x__bedtools2.dd57059            dev
+gabotechs__dep-tree.60a95a2         dev
+go-critic__go-critic.9aea378        dev
+robertdavidgraham__masscan.b99d433  dev
+ivanceras__svgbob.6d00ad9           random
+ammarabouzor__tui-journal.2b4540d   random
+oppiliappan__eva.41ae245            random
+tstack__lnav.ee34494                random
+paradigmxyz__solar.5190d0e          random2
+wfxr__csview.8ac4de0                random2

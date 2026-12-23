@@ -1,0 +1,114 @@
+{
+  "agent_0": {
+    "status": "wall_or_signal",
+    "steps": 5483,
+    "summaries": 12,
+    "hours_active": 5.999,
+    "steps_per_hour": 914.0,
+    "input_tokens": 739275849,
+    "cached_tokens": 732413353,
+    "output_tokens": 1044299,
+    "max_step_input": 200009,
+    "mean_step_input": 134489,
+    "compaction": {
+      "compactions": 12,
+      "failed": 0,
+      "trims": 0,
+      "overflows": 0
+    },
+    "nostop": {
+      "nocall": 35,
+      "backoffs": 10,
+      "backoff_s": 630.0,
+      "api_retries": 1
+    },
+    "compaction_rows": 12,
+    "compaction_failed_rows": 0,
+    "trim_rows": 0,
+    "steps_after_first_compaction": 5216
+  },
+  "agent_1": {
+    "status": "wall_or_signal",
+    "steps": 1819,
+    "summaries": 9,
+    "hours_active": 5.994,
+    "steps_per_hour": 303.5,
+    "input_tokens": 223039286,
+    "cached_tokens": 209560445,
+    "output_tokens": 1018528,
+    "max_step_input": 203466,
+    "mean_step_input": 121875,
+    "compaction": {
+      "compactions": 9,
+      "failed": 0,
+      "trims": 0,
+      "overflows": 0
+    },
+    "nostop": {
+      "nocall": 137,
+      "backoffs": 110,
+      "backoff_s": 11811.9,
+      "api_retries": 0
+    },
+    "compaction_rows": 9,
+    "compaction_failed_rows": 0,
+    "trim_rows": 0,
+    "steps_after_first_compaction": 1625
+  },
+  "agent_2": {
+    "status": "wall_or_signal",
+    "steps": 3132,
+    "summaries": 9,
+    "hours_active": 5.98,
+    "steps_per_hour": 523.7,
+    "input_tokens": 418626724,
+    "cached_tokens": 404167891,
+    "output_tokens": 991817,
+    "max_step_input": 200067,
+    "mean_step_input": 133237,
+    "compaction": {
+      "compactions": 9,
+      "failed": 0,
+      "trims": 0,
+      "overflows": 0
+    },
+    "nostop": {
+      "nocall": 106,
+      "backoffs": 69,
+      "backoff_s": 7090.0,
+      "api_retries": 0
+    },
+    "compaction_rows": 9,
+    "compaction_failed_rows": 0,
+    "trim_rows": 0,
+    "steps_after_first_compaction": 2719
+  },
+  "agent_3": {
+    "status": "wall_or_signal",
+    "steps": 340,
+    "summaries": 1,
+    "hours_active": 5.965,
+    "steps_per_hour": 57.0,
+    "input_tokens": 25721432,
+    "cached_tokens": 14693726,
+    "output_tokens": 405443,
+    "max_step_input": 197684,
+    "mean_step_input": 75184,
+    "compaction": {
+      "compactions": 1,
+      "failed": 0,
+      "trims": 0,
+      "overflows": 0
+    },
+    "nostop": {
+      "nocall": 165,
+      "backoffs": 159,
+      "backoff_s": 18630.0,
+      "api_retries": 0
+    },
+    "compaction_rows": 1,
+    "compaction_failed_rows": 0,
+    "trim_rows": 0,
+    "steps_after_first_compaction": 208
+  }
+}

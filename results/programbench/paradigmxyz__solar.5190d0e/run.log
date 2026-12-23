@@ -1,0 +1,465 @@
+[sm] sm4_solar start 2026-11-27T18:39:50Z task=paradigmxyz__solar.5190d0e cpus=12-21 flags=--paper-prompt --round-decay --nostop --shared-work --private-work --compact --compact-at 200000
+{
+  "agents": [
+    {
+      "agent": 0,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 915,
+      "calls": 1072,
+      "nostop": {
+        "nocall": 157,
+        "backoffs": 136,
+        "backoff_s": 15034.8,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 7,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 1,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 3770,
+      "calls": 3850,
+      "nostop": {
+        "nocall": 80,
+        "backoffs": 60,
+        "backoff_s": 6291.1,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 16,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 2,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 1318,
+      "calls": 1423,
+      "nostop": {
+        "nocall": 105,
+        "backoffs": 94,
+        "backoff_s": 10677.6,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 10,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 3,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "actions": 1724,
+      "calls": 1819,
+      "nostop": {
+        "nocall": 95,
+        "backoffs": 75,
+        "backoff_s": 8400.0,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 11,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    }
+  ],
+  "error": null,
+  "cleanup_errors": [],
+  "dollar_budget": null,
+  "elapsed_seconds": 21605.69460940361,
+  "output_tokens": 4697466,
+  "input_tokens": 1016005506,
+  "uncertain_reserved_output_tokens": 16384,
+  "substrate_steps": 7727,
+  "complete": true,
+  "nostop": {
+    "tool_choice": "required",
+    "signalled": false,
+    "early_stops": [],
+    "spending_cap": false
+  },
+  "shared_work": {
+    "volume": "scalemas-730c378c9a20-work",
+    "submission": "official/shared/paradigmxyz__solar.5190d0e/submission.tar.gz",
+    "export_error": null
+  },
+  "private_work": {
+    "reference_only": true,
+    "agents": [
+      {
+        "agent": 0,
+        "volume": "scalemas-730c378c9a20-mywork-0",
+        "submission": "official/private/agent_0/paradigmxyz__solar.5190d0e/submission.tar.gz"
+      },
+      {
+        "agent": 1,
+        "volume": "scalemas-730c378c9a20-mywork-1",
+        "submission": "official/private/agent_1/paradigmxyz__solar.5190d0e/submission.tar.gz"
+      },
+      {
+        "agent": 2,
+        "volume": "scalemas-730c378c9a20-mywork-2",
+        "submission": "official/private/agent_2/paradigmxyz__solar.5190d0e/submission.tar.gz"
+      },
+      {
+        "agent": 3,
+        "volume": "scalemas-730c378c9a20-mywork-3",
+        "submission": "official/private/agent_3/paradigmxyz__solar.5190d0e/submission.tar.gz"
+      }
+    ]
+  }
+}
+[sm] sm4_solar run rc=0 2026-11-28T00:40:00Z
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s][AFetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1902.54it/s]
+Evaluating: 100%|████████████████████████████████████████████████████| 1/1 [07:58<00:00, 478.00s/it]                                                                                                    
+               Evaluation Summary               
+ Instance                    Score  Comment     
+ paradigmxyz__solar.5190d0e     58  1978 tests  
+ Average                        58  1 instances 
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s][AFetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1844.19it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.34s/it]                                                                                                    
+                    Evaluation Summary                    
+ Instance                    Score  Comment               
+ paradigmxyz__solar.5190d0e      0  ERROR: compile_failed 
+ Average                         0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s][AFetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1811.21it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.17s/it]                                                                                                    
+                    Evaluation Summary                    
+ Instance                    Score  Comment               
+ paradigmxyz__solar.5190d0e      0  ERROR: compile_failed 
+ Average                         0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s][AFetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1932.78it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.19s/it]                                                                                                    
+                    Evaluation Summary                    
+ Instance                    Score  Comment               
+ paradigmxyz__solar.5190d0e      0  ERROR: compile_failed 
+ Average                         0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+Evaluating:   0%|                                                             | 0/1 [00:00<?, ?it/s]
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s][AFetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1753.78it/s]
+Evaluating: 100%|█████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.19s/it]                                                                                                    
+                    Evaluation Summary                    
+ Instance                    Score  Comment               
+ paradigmxyz__solar.5190d0e      0  ERROR: compile_failed 
+ Average                         0  1 instances           
+Note: A score of 100 does not mean solved (due to rounding). Only ✅ indicates a
+solved task.
+{
+  "mode": "shared_work",
+  "shared": {
+    "exists": true,
+    "instance": "paradigmxyz__solar.5190d0e",
+    "to_evaluate": [],
+    "error_code": null,
+    "score": 0.5798786653185035,
+    "n_tests": 1978,
+    "n_resolved": 1147,
+    "missing": {},
+    "not_run": {},
+    "n_system_errors": 0,
+    "n_unlisted": 0,
+    "package_score": 0.5798786653185035,
+    "unevaluated": [],
+    "test_branch_errors": {},
+    "invalid": null,
+    "programbench": "1.2.5",
+    "image_tag": "task_cleanroom_v6",
+    "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+    "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+    "docker_cpus": 10
+  },
+  "score": 0.5798786653185035,
+  "complete": true,
+  "agents": {},
+  "expected_agents": null,
+  "valid_agents": null,
+  "best_of_n": null,
+  "mean_score": null,
+  "best_valid_partial": null,
+  "selection": "one team submission: the shared /work when the run ended (no best-of-N)",
+  "private_final": {
+    "agent_0": {
+      "exists": true,
+      "instance": "paradigmxyz__solar.5190d0e",
+      "to_evaluate": [
+        "69f0eeebd3b8",
+        "9002b036e2c3",
+        "1fced6989730",
+        "a115183849a2",
+        "dc2dc640fac2",
+        "5e812627cc20",
+        "c554a726e6b2",
+        "0ebfcf42b344",
+        "997febfd6666",
+        "e5ef4554e2bc"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 1978,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "0ebfcf42b344": {
+          "compile_failed": 15
+        },
+        "1fced6989730": {
+          "compile_failed": 1207
+        },
+        "5e812627cc20": {
+          "compile_failed": 36
+        },
+        "69f0eeebd3b8": {
+          "compile_failed": 127
+        },
+        "9002b036e2c3": {
+          "compile_failed": 320
+        },
+        "997febfd6666": {
+          "compile_failed": 157
+        },
+        "c554a726e6b2": {
+          "compile_failed": 9
+        },
+        "dc2dc640fac2": {
+          "compile_failed": 2
+        },
+        "e5ef4554e2bc": {
+          "compile_failed": 105
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_1": {
+      "exists": true,
+      "instance": "paradigmxyz__solar.5190d0e",
+      "to_evaluate": [
+        "69f0eeebd3b8",
+        "9002b036e2c3",
+        "1fced6989730",
+        "a115183849a2",
+        "dc2dc640fac2",
+        "5e812627cc20",
+        "c554a726e6b2",
+        "0ebfcf42b344",
+        "997febfd6666",
+        "e5ef4554e2bc"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 1978,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "0ebfcf42b344": {
+          "compile_failed": 15
+        },
+        "1fced6989730": {
+          "compile_failed": 1207
+        },
+        "5e812627cc20": {
+          "compile_failed": 36
+        },
+        "69f0eeebd3b8": {
+          "compile_failed": 127
+        },
+        "9002b036e2c3": {
+          "compile_failed": 320
+        },
+        "997febfd6666": {
+          "compile_failed": 157
+        },
+        "c554a726e6b2": {
+          "compile_failed": 9
+        },
+        "dc2dc640fac2": {
+          "compile_failed": 2
+        },
+        "e5ef4554e2bc": {
+          "compile_failed": 105
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_2": {
+      "exists": true,
+      "instance": "paradigmxyz__solar.5190d0e",
+      "to_evaluate": [
+        "69f0eeebd3b8",
+        "9002b036e2c3",
+        "1fced6989730",
+        "a115183849a2",
+        "dc2dc640fac2",
+        "5e812627cc20",
+        "c554a726e6b2",
+        "0ebfcf42b344",
+        "997febfd6666",
+        "e5ef4554e2bc"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 1978,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "0ebfcf42b344": {
+          "compile_failed": 15
+        },
+        "1fced6989730": {
+          "compile_failed": 1207
+        },
+        "5e812627cc20": {
+          "compile_failed": 36
+        },
+        "69f0eeebd3b8": {
+          "compile_failed": 127
+        },
+        "9002b036e2c3": {
+          "compile_failed": 320
+        },
+        "997febfd6666": {
+          "compile_failed": 157
+        },
+        "c554a726e6b2": {
+          "compile_failed": 9
+        },
+        "dc2dc640fac2": {
+          "compile_failed": 2
+        },
+        "e5ef4554e2bc": {
+          "compile_failed": 105
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_3": {
+      "exists": true,
+      "instance": "paradigmxyz__solar.5190d0e",
+      "to_evaluate": [
+        "69f0eeebd3b8",
+        "9002b036e2c3",
+        "1fced6989730",
+        "a115183849a2",
+        "dc2dc640fac2",
+        "5e812627cc20",
+        "c554a726e6b2",
+        "0ebfcf42b344",
+        "997febfd6666",
+        "e5ef4554e2bc"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 1978,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "0ebfcf42b344": {
+          "compile_failed": 15
+        },
+        "1fced6989730": {
+          "compile_failed": 1207
+        },
+        "5e812627cc20": {
+          "compile_failed": 36
+        },
+        "69f0eeebd3b8": {
+          "compile_failed": 127
+        },
+        "9002b036e2c3": {
+          "compile_failed": 320
+        },
+        "997febfd6666": {
+          "compile_failed": 157
+        },
+        "c554a726e6b2": {
+          "compile_failed": 9
+        },
+        "dc2dc640fac2": {
+          "compile_failed": 2
+        },
+        "e5ef4554e2bc": {
+          "compile_failed": 105
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    }
+  },
+  "private_n_valid": 4,
+  "private_expected": 4,
+  "private_max": 0.0,
+  "private_mean": 0.0,
+  "private_note": "reference only: each agent's /mywork at the end; not submitted, not the score"
+}
+[sm] sm4_solar done run_rc=0 score_rc=0 2026-11-28T00:48:10Z

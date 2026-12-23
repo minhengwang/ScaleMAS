@@ -1,0 +1,250 @@
+{
+  "mode": "shared_work",
+  "shared": {
+    "exists": true,
+    "instance": "wfxr__csview.8ac4de0",
+    "to_evaluate": [
+      "efa8c407dbe3"
+    ],
+    "error_code": null,
+    "score": null,
+    "n_tests": 335,
+    "n_resolved": 334,
+    "missing": {},
+    "not_run": {},
+    "n_system_errors": 0,
+    "n_unlisted": 0,
+    "package_score": 0.9970149253731343,
+    "unevaluated": [],
+    "test_branch_errors": {
+      "efa8c407dbe3": [
+        {
+          "code": "results_read_failed",
+          "details": "Error response from daemon: Could not find the file /workspace/eval/results.xml in container 0a556fefe57983a987881f275fa041a74ffbfaff92de02888119a5af4c632580",
+          "test_run": {
+            "returncode": 0,
+            "timed_out": false
+          }
+        }
+      ]
+    },
+    "invalid": "evaluation error on branch efa8c407dbe3: results_read_failed",
+    "programbench": "1.2.5",
+    "image_tag": "task_cleanroom_v6",
+    "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+    "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+    "docker_cpus": 10
+  },
+  "score": null,
+  "complete": false,
+  "agents": {},
+  "expected_agents": null,
+  "valid_agents": null,
+  "best_of_n": null,
+  "mean_score": null,
+  "best_valid_partial": null,
+  "selection": "one team submission: the shared /work when the run ended (no best-of-N)",
+  "private_final": {
+    "agent_0": {
+      "exists": true,
+      "instance": "wfxr__csview.8ac4de0",
+      "to_evaluate": [
+        "a7a2f5f083bf",
+        "d31025219260",
+        "65af426d9fb3",
+        "efa8c407dbe3",
+        "9ec117cda36f",
+        "b3b22ece5568",
+        "5f4759b87816"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 335,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "5f4759b87816": {
+          "compile_failed": 14
+        },
+        "65af426d9fb3": {
+          "compile_failed": 22
+        },
+        "9ec117cda36f": {
+          "compile_failed": 35
+        },
+        "a7a2f5f083bf": {
+          "compile_failed": 105
+        },
+        "b3b22ece5568": {
+          "compile_failed": 6
+        },
+        "d31025219260": {
+          "compile_failed": 153
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_1": {
+      "exists": true,
+      "instance": "wfxr__csview.8ac4de0",
+      "to_evaluate": [
+        "a7a2f5f083bf",
+        "d31025219260",
+        "65af426d9fb3",
+        "efa8c407dbe3",
+        "9ec117cda36f",
+        "b3b22ece5568",
+        "5f4759b87816"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 335,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "5f4759b87816": {
+          "compile_failed": 14
+        },
+        "65af426d9fb3": {
+          "compile_failed": 22
+        },
+        "9ec117cda36f": {
+          "compile_failed": 35
+        },
+        "a7a2f5f083bf": {
+          "compile_failed": 105
+        },
+        "b3b22ece5568": {
+          "compile_failed": 6
+        },
+        "d31025219260": {
+          "compile_failed": 153
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_2": {
+      "exists": true,
+      "instance": "wfxr__csview.8ac4de0",
+      "to_evaluate": [
+        "a7a2f5f083bf",
+        "d31025219260",
+        "65af426d9fb3",
+        "efa8c407dbe3",
+        "9ec117cda36f",
+        "b3b22ece5568",
+        "5f4759b87816"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 335,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "5f4759b87816": {
+          "compile_failed": 14
+        },
+        "65af426d9fb3": {
+          "compile_failed": 22
+        },
+        "9ec117cda36f": {
+          "compile_failed": 35
+        },
+        "a7a2f5f083bf": {
+          "compile_failed": 105
+        },
+        "b3b22ece5568": {
+          "compile_failed": 6
+        },
+        "d31025219260": {
+          "compile_failed": 153
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    },
+    "agent_3": {
+      "exists": true,
+      "instance": "wfxr__csview.8ac4de0",
+      "to_evaluate": [
+        "a7a2f5f083bf",
+        "d31025219260",
+        "65af426d9fb3",
+        "efa8c407dbe3",
+        "9ec117cda36f",
+        "b3b22ece5568",
+        "5f4759b87816"
+      ],
+      "error_code": "compile_failed",
+      "score": 0.0,
+      "n_tests": 335,
+      "n_resolved": 0,
+      "missing": {},
+      "not_run": {
+        "5f4759b87816": {
+          "compile_failed": 14
+        },
+        "65af426d9fb3": {
+          "compile_failed": 22
+        },
+        "9ec117cda36f": {
+          "compile_failed": 35
+        },
+        "a7a2f5f083bf": {
+          "compile_failed": 105
+        },
+        "b3b22ece5568": {
+          "compile_failed": 6
+        },
+        "d31025219260": {
+          "compile_failed": 153
+        }
+      },
+      "n_system_errors": 0,
+      "n_unlisted": 0,
+      "package_score": 0.0,
+      "unevaluated": [],
+      "test_branch_errors": {},
+      "invalid": null,
+      "programbench": "1.2.5",
+      "image_tag": "task_cleanroom_v6",
+      "PROGRAMBENCH_DOCKER_RUN_TIMEOUT": "1800",
+      "PROGRAMBENCH_DOCKER_CP_TIMEOUT": "1800",
+      "docker_cpus": 10
+    }
+  },
+  "private_n_valid": 4,
+  "private_expected": 4,
+  "private_max": 0.0,
+  "private_mean": 0.0,
+  "private_note": "reference only: each agent's /mywork at the end; not submitted, not the score"
+}

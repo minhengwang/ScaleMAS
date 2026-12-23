@@ -1,0 +1,138 @@
+{
+  "agents": [
+    {
+      "agent": 0,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "error",
+      "error": "RuntimeError: Responses HTTP 400 (request not retried): {\"type\": \"invalid_request_error\", \"code\": \"invalid_prompt\", \"message\": \"Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-prompting\"}",
+      "actions": 241,
+      "calls": 253,
+      "nostop": {
+        "nocall": 12,
+        "backoffs": 5,
+        "backoff_s": 360.0,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 1,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 1,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 1432,
+      "calls": 1578,
+      "nostop": {
+        "nocall": 146,
+        "backoffs": 94,
+        "backoff_s": 9583.6,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 7,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 2,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 297,
+      "calls": 479,
+      "nostop": {
+        "nocall": 182,
+        "backoffs": 158,
+        "backoff_s": 17832.4,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 2,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    },
+    {
+      "agent": 3,
+      "harness": "mini-swe-agent",
+      "harness_version": "2.4.6",
+      "status": "wall_or_signal",
+      "final": "",
+      "actions": 1156,
+      "calls": 1316,
+      "nostop": {
+        "nocall": 160,
+        "backoffs": 146,
+        "backoff_s": 16387.4,
+        "api_retries": 0
+      },
+      "compaction": {
+        "compactions": 2,
+        "failed": 0,
+        "trims": 0,
+        "overflows": 0
+      }
+    }
+  ],
+  "error": null,
+  "cleanup_errors": [],
+  "dollar_budget": null,
+  "elapsed_seconds": 21602.20263671875,
+  "output_tokens": 2500490,
+  "input_tokens": 443435184,
+  "uncertain_reserved_output_tokens": 16384,
+  "substrate_steps": 3126,
+  "complete": false,
+  "nostop": {
+    "tool_choice": "required",
+    "signalled": false,
+    "early_stops": [
+      {
+        "agent": 0,
+        "status": "error"
+      }
+    ],
+    "spending_cap": false
+  },
+  "shared_work": {
+    "volume": "scalemas-4d4bb4e17170-work",
+    "submission": "official/shared/oppiliappan__eva.41ae245/submission.tar.gz",
+    "export_error": null
+  },
+  "private_work": {
+    "reference_only": true,
+    "agents": [
+      {
+        "agent": 0,
+        "volume": "scalemas-4d4bb4e17170-mywork-0",
+        "submission": "official/private/agent_0/oppiliappan__eva.41ae245/submission.tar.gz"
+      },
+      {
+        "agent": 1,
+        "volume": "scalemas-4d4bb4e17170-mywork-1",
+        "submission": "official/private/agent_1/oppiliappan__eva.41ae245/submission.tar.gz"
+      },
+      {
+        "agent": 2,
+        "volume": "scalemas-4d4bb4e17170-mywork-2",
+        "submission": "official/private/agent_2/oppiliappan__eva.41ae245/submission.tar.gz"
+      },
+      {
+        "agent": 3,
+        "volume": "scalemas-4d4bb4e17170-mywork-3",
+        "submission": "official/private/agent_3/oppiliappan__eva.41ae245/submission.tar.gz"
+      }
+    ]
+  }
+}
