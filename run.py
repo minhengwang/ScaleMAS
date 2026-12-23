@@ -99,6 +99,12 @@ def validate(p, a):
         a.image = 'scalemas-pb/' + a.task.lower().replace('__', '_1776_') + ':agent'
 
 
+def describe(exc):
+    """An exception as recorded in result.json: its message, or its type when the message is empty (TimeoutError()
+    from a docker command's timeout has none), so a recorded error is never ''."""
+    return str(exc) or type(exc).__name__
+
+
 async def run(a, count_tokens, client):
     out = Path(a.out).resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -169,7 +175,7 @@ async def run(a, count_tokens, client):
             try:
                 await box.stop()
             except Exception as exc:
-                result['stop_error'] = str(exc)
+                result['stop_error'] = describe(exc)
             return result
 
         jobs = [asyncio.create_task(episode(i, box)) for i, box in enumerate(boxes)]
@@ -198,12 +204,12 @@ async def run(a, count_tokens, client):
                 try:
                     await box.stop()
                 except Exception as exc:
-                    unstopped.append('%s: %s' % (box.name, exc))
+                    unstopped.append('%s: %s' % (box.name, describe(exc)))
             try:
                 await boxes[0].export(out / 'official' / 'shared', a.task)
                 shared_submission = 'official/shared/%s/submission.tar.gz' % a.task
             except Exception as exc:
-                shared_error = str(exc)
+                shared_error = describe(exc)
             if unstopped:
                 shared_error = ((shared_error + '; ') if shared_error else '') + \
                     'packed although not every agent container stopped: %r' % unstopped
@@ -216,7 +222,7 @@ async def run(a, count_tokens, client):
                     await box.export(target, a.task, '/mywork', '/tmp/scalemas_private')
                     entry['submission'] = 'official/private/agent_%d/%s/submission.tar.gz' % (entry['agent'], a.task)
                 except Exception as exc:
-                    entry['export_error'] = str(exc)
+                    entry['export_error'] = describe(exc)
                     if target.exists():
                         try:
                             target.rename(target.with_name(target.name + '.export_failed'))
@@ -228,22 +234,22 @@ async def run(a, count_tokens, client):
                     await box.export(out / 'official' / ('agent_%d' % i), a.task)
                     results[i]['submission'] = 'official/agent_%d/%s/submission.tar.gz' % (i, a.task)
                 except Exception as exc:
-                    results[i]['export_error'] = str(exc)
+                    results[i]['export_error'] = describe(exc)
     except Exception as exc:
-        failure = str(exc)
+        failure = describe(exc)
     finally:
         for box in boxes:
             try:
                 await box.close()
             except Exception as exc:
-                cleanup_errors.append({'container': box.name, 'error': str(exc)})
+                cleanup_errors.append({'container': box.name, 'error': describe(exc)})
         if volume:
             # Removed once its submission is exported, or when no agent ever started; else kept for recovery.
             if shared_submission or not runner.deadline:
                 try:
                     await checked('docker', 'volume', 'rm', volume)
                 except Exception as exc:
-                    cleanup_errors.append({'volume': volume, 'error': str(exc)})
+                    cleanup_errors.append({'volume': volume, 'error': describe(exc)})
             else:
                 cleanup_errors.append({'volume': volume, 'error': 'kept: no shared submission was exported'})
         for entry in private:
@@ -252,7 +258,7 @@ async def run(a, count_tokens, client):
             try:
                 await checked('docker', 'volume', 'rm', entry['volume'])
             except Exception as exc:
-                cleanup_errors.append({'volume': entry['volume'], 'error': str(exc)})
+                cleanup_errors.append({'volume': entry['volume'], 'error': describe(exc)})
         # Off: the statuses and the per-agent submissions as before. --nostop: an agent's expected end is the
         # deadline (wall_or_signal, with no signal received). --shared-work: one submission, the shared /work.
         good = ('wall_or_signal', 'environment_checked') if a.nostop and not signalled else ('final', 'environment_checked')

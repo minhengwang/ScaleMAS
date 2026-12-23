@@ -10,6 +10,9 @@ alone is reported, and mean_score / best_of_n / best_valid_partial stay empty (n
 REFERENCE only (private_final / private_max / private_mean / private_n_valid): never `score`, never in `complete` or
 the exit status.
 
+A package whose export run.py recorded as failed in result.json (shared_work.export_error, agents[i].export_error,
+private_work.agents[i].export_error) is never evaluated: its row is invalid ('export_error: ...'), so not complete.
+
 Scoring runs the official evaluation of programbench==1.2.5 (scalemas/pb_score.py) and needs Docker and uvx.
 """
 import argparse
@@ -45,19 +48,46 @@ def aggregate_private(rows, expected):
                 private_note='reference only: each agent\'s /mywork at the end; not submitted, not the score')
 
 
+def export_errors(run):
+    """run.py's export errors from <run>/result.json: (shared, {agent: error}, {agent: private error}). A package
+    whose export failed is invalid even if a (partial) tar.gz exists, e.g. one `docker cp` wrote before the packing's
+    skipped files were found. A missing or unreadable result.json records none."""
+    try:
+        result = json.loads((run / 'result.json').read_text())
+    except (OSError, ValueError):
+        return None, {}, {}
+
+    def per_agent(entries):
+        errors = {}
+        try:
+            for position, entry in enumerate(entries or []):
+                if isinstance(entry, dict) and entry.get('export_error') is not None:   # '' too (an old run.py)
+                    errors[entry.get('agent', position)] = str(entry['export_error'])
+        except TypeError:
+            pass
+        return errors
+
+    if not isinstance(result, dict):
+        return None, {}, {}
+    shared = result.get('shared_work')
+    shared = (str(shared['export_error']) if isinstance(shared, dict) and shared.get('export_error') is not None
+              else None)
+    private = result.get('private_work')
+    private = private.get('agents') if isinstance(private, dict) else None
+    return shared, per_agent(result.get('agents')), per_agent(private)
+
+
+def export_error_row(error):
+    return {'score': None, 'invalid': 'export_error: %s' % (error or 'no message')[:300]}
+
+
 def score_private(run, config, docker_cpus, run_eval):
-    errors = {}
-    try:   # run.py's per-agent export errors: such a row is invalid even if a partial package exists
-        for entry in json.loads((run / 'result.json').read_text()).get('private_work', {}).get('agents', []):
-            if entry.get('export_error'):
-                errors[entry['agent']] = entry['export_error']
-    except (OSError, ValueError, AttributeError, KeyError, TypeError):
-        pass
+    errors = export_errors(run)[2]
     rows = {}
     for i in range(config['agents']):
         source = run.resolve() / 'official' / 'private' / ('agent_%d' % i)
         if i in errors:
-            rows['agent_%d' % i] = {'score': None, 'invalid': 'export_error: %s' % errors[i][:300]}
+            rows['agent_%d' % i] = export_error_row(errors[i])
             continue
         if not (source / config['task'] / 'submission.tar.gz').is_file():
             rows['agent_%d' % i] = {'score': None, 'invalid': 'missing_submission'}
@@ -79,9 +109,12 @@ def main():
     if a.docker_cpus < 1:
         p.error('--docker-cpus must be positive')
     config = json.loads((a.run / 'run.json').read_text())
+    shared_error, agent_errors, _ = export_errors(a.run)
     if config.get('shared_work'):
         source = a.run.resolve() / 'official' / 'shared'
-        if (source / config['task'] / 'submission.tar.gz').is_file():
+        if shared_error is not None:
+            row = export_error_row(shared_error)
+        elif (source / config['task'] / 'submission.tar.gz').is_file():
             row = pb_score.score([source], config['task'], workers=1,
                                  docker_cpus=a.docker_cpus, run_eval=not a.no_eval)[str(source)]
         else:
@@ -96,6 +129,9 @@ def main():
     rows = {}
     for i in range(config['agents']):
         source = a.run.resolve() / 'official' / ('agent_%d' % i)
+        if i in agent_errors:
+            rows['agent_%d' % i] = export_error_row(agent_errors[i])
+            continue
         if not (source / config['task'] / 'submission.tar.gz').is_file():
             rows['agent_%d' % i] = {'score': None, 'invalid': 'missing_submission'}
             continue

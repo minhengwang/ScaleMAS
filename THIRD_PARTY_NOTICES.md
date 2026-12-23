@@ -45,6 +45,20 @@ the listing in the paper's HTML version; the code checks its sha256 at load). It
 so that this reproduction can give the agents the paper's own coordination prompt. All rights to that text remain with
 the paper's authors; this repository is not affiliated with them.
 
+## s3: no-stop, shared-workspace and compaction texts (followed)
+
+The opt-in flags `--nostop`, `--shared-work`, `--private-work` and `--compact` follow the corresponding mechanisms of
+s3 (*Simple Scaling of Swarms*, [arXiv:2611.08615](https://arxiv.org/abs/2611.08615)). The prompt sentences they add
+are taken from s3's wording:
+
+- the no-stop rule (`NOSTOP_RULE`);
+- the shared-workspace facts (`SHARED_FACT_SENTENCES`);
+- the private-workspace sentences;
+- the compaction summary request and prefix (`scalemas/prompts.py`, `scalemas/mini.py`).
+
+Each is listed in [docs/prompts/](docs/prompts/). They are used only with those flags; the default mode does not use
+them.
+
 ## ProgramBench task text (quoted)
 
 `PB_RULES` in `scalemas/task_text.py` is the official ProgramBench task text, quoted (with the small adaptations

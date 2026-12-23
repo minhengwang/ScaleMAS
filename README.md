@@ -52,7 +52,7 @@ resource that messages can cite). API keys stay on the host; agents run in Docke
 | Citation weights | Start at 0; unique cited messages gain 0.3 × (1 − weight); decay by 0.98 each group action (`--round-decay`: 0.98 per round of all agents) |
 | Read limits | At most 8 messages per search/visit, 8 most recent reverse-reference addresses |
 | Publication limits | 1024 tokens across sub-task + artifact; 256 rationale tokens; at most 32 refs |
-| Reference validation | Existing earlier message or exposed file resource; rationale must explicitly name the ref with following explanation text |
+| Reference validation | Existing earlier message or exposed file resource; the rationale must contain the ref's name followed by more text (a mechanical check, not a judgment of the explanation) |
 | Visibility | Neither author nor citation weight appears in tool results |
 | Failure isolation | One agent's error/final answer does not remove messages or stop peers |
 | Ablations | `--arm no_weight` removes citation weight from ranking; `--arm nocomm` removes the datastore tools |
@@ -80,24 +80,32 @@ codebase whose `./compile.sh` builds an executable with identical behaviour, sco
 - Scoring is the official ProgramBench 1.2.5 evaluation: the share of the task's listed tests that pass
   ([`scalemas/pb_score.py`](scalemas/pb_score.py)).
 
-**Default mode is paper-faithful.** With no opt-in flags, each agent has its own workspace and its own submission,
+**The default mode is close to the paper.** With no opt-in flags, each agent has its own workspace and its own submission,
 and stops at its final answer or its action/turn limit (`--actions 300`, `--steps 400`); `score.py` reports each
 agent's score, their mean and the oracle best-of-N. The coordination text is then a paraphrase of the paper's
 Appendix C.4 datastore prompt; `--paper-prompt` uses the C.4 text verbatim instead (followed by one line stating the
-mechanical limits the harness enforces), and `--round-decay` applies the paper's decay per round of all agents. Both
-move the harness *closer* to the paper.
+mechanical limits the harness enforces), and `--round-decay` makes the decay 0.98 per round of all agents (our reading
+of the paper's "at every step of the group"; see below). `--paper-prompt --round-decay` without the other flags is the
+configuration closest to the paper.
 
 **What we ran is not the default.** Our results use
 `--paper-prompt --round-decay --nostop --shared-work --private-work --compact --compact-at 200000`. The flags
 `--nostop`, `--shared-work`, `--private-work` and `--compact` **depart from the paper**: the 4 agents share one
-`/work` and the team submits that one repository (not best-of-4); every agent keeps working until the 6-hour
-deadline instead of stopping at a final answer; contexts are compacted at 200k tokens; each agent also has a private
+`/work` and the team submits that one repository (not best-of-4); no agent stops at a final answer, every agent is
+kept running until the 6-hour deadline; contexts are compacted at 200k tokens; each agent also has a private
 `/mywork` that is never submitted. We added them so that ScaleMAS runs under the same conditions as the other
-multi-agent systems we compared it with on ProgramBench: one team submission, using the full time budget. Each is
+multi-agent systems we compared it with on ProgramBench: one team submission, running until the deadline. These
+flags and the prompt sentences they add follow s3 ([arXiv 2611.08615](https://arxiv.org/abs/2611.08615)). Each is
 described in [Opt-in flags](#opt-in-flags); every prompt change they make is listed in [docs/prompts/](docs/prompts/).
+In our runs, a large share of the agents' time under `--nostop` went to retrying truncated model responses; see
+[results/README.md](results/README.md#agent-time-truncated-responses-and-waiting).
 
 **Other choices the paper leaves open, or where we differ:**
 
+- The paper runs ScaleMAS on mini-SWE-agent only for SWE-bench Verified and on a smolagents ReAct loop for its other
+  benchmarks; we use mini-swe-agent throughout. The paper's message limit is 256 or 1,024 tokens depending on the
+  benchmark; we use 1,024. The paper keeps the full history on SWE-bench and summarizes it periodically on its other
+  benchmarks; here history is kept in full unless `--compact` is given.
 - Model and reasoning effort are our choice (`gpt-6-luna`, effort `high`), not the paper's backbones. Temperature is
   not sent (reasoning-model compatibility). `--seed` is a repeat label only: the Responses API call has no seed.
 - Single-agent control flow is mini-swe-agent 2.4.6's unmodified `DefaultAgent` (`run`, `step`, `query`, action
@@ -107,13 +115,15 @@ described in [Opt-in flags](#opt-in-flags); every prompt change they make is lis
 - The harness is asynchronous: one thread per agent runs the mini-swe-agent loop; API calls, budgets, datastore
   updates and container processes run on one shared asyncio loop, so datastore updates are serialized. A group
   decay step is each dispatched tool action of any agent, including a rejected one; decay precedes the action's
-  citation boost. With N agents a round of N actions therefore decays by 0.98^N; `--round-decay` uses 0.98^(1/N) per
-  action so that a round decays by 0.98. `--steps` counts model turns per agent, not a synchronous barrier.
+  citation boost. The paper says weights decay "at every step of the group" and that agents run asynchronously, so
+  what a step is in wall-clock terms is our choice. By default a step is one action of any agent, so a round of N
+  actions decays by 0.98^N; `--round-decay` uses 0.98^(1/N) per action so that a round of N actions decays by 0.98. `--steps` counts model turns per agent, not a synchronous barrier.
 - BM25 uses lowercase Unicode word tokens and the positive `log(1 + ...)` IDF. **No phrase bonus is added** (C.4's
   prompt says exact wording scores far above shared words; here it ranks higher only through BM25's per-term sums).
 - A separate 256-token cap on the rationale bounds read sizes (the paper asks for a short rationale without a number).
   Publication token counts use `tiktoken`'s `o200k_base`, not the paper model's tokenizer. Citation checking is
-  mechanical (the ref exists and the rationale names it with an explanation); no LLM judges whether it is true.
+  mechanical (the ref exists and the rationale contains its name followed by more text); no LLM judges whether the
+  explanation is true.
 - API concurrency defaults to 2 and is capped at 4 model requests in flight per run (all agents together; FIFO). It
   affects wall-time throughput: record it and match it across comparisons. API errors are not retried (except
   transient ones under `--nostop`), and no replacement agents are created.
@@ -226,10 +236,15 @@ All are off by default. Off, the prompt, tools and control flow are the default 
   match this harness exactly and are kept verbatim; they are listed in
   [docs/prompts/paper_nostop_shared_work.md](docs/prompts/paper_nostop_shared_work.md).
 - **`--round-decay`**: each action decays citation weights by 0.98^(1/N) (N = `--agents`), so a round of N actions
-  decays by 0.98, the paper's per-step decay; `run.json` records `decay_per_action`.
+  decays by 0.98. This reads the paper's "at every step of the group" as one action of each agent (the paper's agents
+  run asynchronously); `run.json` records `decay_per_action`.
 - **`--nostop`**: every step request has `tool_choice: "required"`. A response without a function call does not end
   the agent: the next request goes on the same history, immediately for the first two in a row, then after 30, 60,
-  120, 120 ... s (`nostop_nocall` rows in the trajectory). The action and step limits are not applied. A transient
+  120, 120 ... s (`nostop_nocall` rows in the trajectory). This includes responses the API returns as `incomplete`
+  (for example `max_messages` or `max_output_tokens`) before any function call: they are dropped and the identical
+  history is sent again, so a response that is truncated again keeps the agent waiting. In our runs this happened
+  often (about 44% of agent time; see [results/README.md](results/README.md#agent-time-truncated-responses-and-waiting)).
+  The action and step limits are not applied. A transient
   request failure (HTTP 408/409/429 without `insufficient_quota`, 5xx, timeouts, dropped connections) is sent again
   after 15, 30, 60, 120, 120 ... s until the deadline. So an agent ends only at the wall deadline, the shared output
   token or dollar budget, a spending cap (`spending_cap`), a final API error, or (without `--compact`) the context
@@ -312,10 +327,24 @@ official ProgramBench 1.2.5 evaluation: the share of each task's listed tests th
 | **Mean, all 10** | **73.8** | **$16.65** |
 | **Mean, 4 dev tasks** (the first 4 rows) | **75.6** | **$18.22** |
 
-Cost is the model's list price per run. Each task's directory in [`results/`](results/README.md) holds the team's
-submission and its per-test evaluation, every agent's full trajectory (minus OpenAI's encrypted reasoning blobs), the
-shared datastore, the prompt and the exact settings. [results/README.md](results/README.md) explains every file and
-field, notes two special runs (eva, csview), and states which version of the code produced them.
+Cost is the model's list price per run (all 4 agents). The score is that of the team's one submission, not
+best-of-4. One seed per task.
+
+Each task's directory in [`results/`](results/README.md) holds:
+
+- the team's submission and its official per-test evaluation;
+- every agent's full trajectory: every model call, tool call and result, and compaction summary. The model's reasoning
+  is not readable: OpenAI's encrypted reasoning is removed and no reasoning summaries were requested;
+- the shared datastore;
+- the prompt and the exact settings.
+
+[results/README.md](results/README.md) covers:
+
+- every file and field, with a short script to read a trajectory;
+- special cases in individual runs (eva, csview);
+- which version of the code produced the runs;
+- how much agent time went to waiting. About 44% of agent-hours went to retrying model responses that the API
+  truncated before any tool call, so these scores are likely a lower bound for this configuration.
 
 ## Security model of the containers
 
@@ -355,10 +384,14 @@ agent container with scripted model responses (no API calls). Real paid API comp
 
 ## License, third-party material and citation
 
-The code is under the [MIT License](LICENSE). [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) covers the vendored
-Agensh ProgramBench prompt text (MIT, Microsoft), the paper's Appendix C.4 prompt quoted in
-`scalemas/datastore_prompt_c4.txt`, the quoted ProgramBench task text, and the dependencies (mini-swe-agent and
-tiktoken via pip, ProgramBench via uvx).
+The code is under the [MIT License](LICENSE). [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) covers:
+
+- the vendored Agensh ProgramBench prompt text (MIT, Microsoft);
+- the paper's Appendix C.4 prompt, quoted in `scalemas/datastore_prompt_c4.txt`;
+- the prompt sentences and mechanisms of `--nostop`, `--shared-work`, `--private-work` and `--compact`, which follow
+  s3 (arXiv 2611.08615);
+- the quoted ProgramBench task text;
+- the dependencies (mini-swe-agent and tiktoken via pip, ProgramBench via uvx).
 
 If you use this code, please cite the ScaleMAS paper,
 [arXiv:2610.16120](https://arxiv.org/abs/2610.16120), and make clear that you used this unofficial reproduction.

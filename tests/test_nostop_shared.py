@@ -555,6 +555,28 @@ class SharedRunTests(unittest.TestCase):
         self.assertIn('official/private/agent_1.export_failed/org__repo.abc/submission.tar.gz', submissions)
         self.assertIn('official/shared/org__repo.abc/submission.tar.gz', submissions)
 
+    def test_empty_exception_messages_are_recorded_by_type(self):
+        # TimeoutError() (a docker command's timeout) has no message: result.json records its type, never ''.
+        class Hangs(Isolated):
+            async def export(self, output, task, workspace='/work', into='/submission'):
+                if self.name.endswith('-1'):
+                    await super().export(output, task, workspace, into)   # docker cp wrote a package, then timed out
+                    raise TimeoutError()
+                return await super().export(output, task, workspace, into)
+
+            async def close(self):
+                raise TimeoutError()
+        rc, result, submissions, _ = self.run_run(['--check-environment'], None, Hangs)
+        self.assertEqual(rc, 2)
+        self.assertFalse(result['complete'])
+        self.assertEqual(result['agents'][1]['export_error'], 'TimeoutError')
+        self.assertNotIn('submission', result['agents'][1])
+        self.assertEqual([e['error'] for e in result['cleanup_errors']], ['TimeoutError'] * 3)
+        self.assertEqual([e['container'] for e in result['cleanup_errors']],
+                         [e[1] for e in FakeShared.events if e[0] == 'new'])
+        self.assertIn('official/agent_1/org__repo.abc/submission.tar.gz', submissions)   # on disk; score.py skips it
+        self.assertEqual(run.describe(RuntimeError('docker failed: x')), 'docker failed: x')   # a message: as before
+
     @needs_mini
     def test_shared_work_without_private_work_is_unchanged(self):
         rc, result, submissions, text = self.run_run(['--shared-work'], Client([response()] * 3))
@@ -726,6 +748,40 @@ class SharedScoreTests(unittest.TestCase):
         self.assertIsNone(out['private_final']['agent_1']['score'])
         self.assertEqual((out['private_max'], out['private_mean'], out['private_n_valid']), (.4, .4, 1))
         self.assertEqual(len(calls), 2)                    # the shared one and agent_0; agent_1 never evaluated
+
+    def test_shared_export_error_is_invalid_even_with_a_package(self):
+        result = {'shared_work': {'volume': 'v', 'submission': None,
+                                  'export_error': 'submission packing skipped files: {...}'}}
+        rc, out, calls = self.score({'agents': 4, 'task': 'org__repo.abc', 'shared_work': True},
+                                    {'shared': {'score': .7}}, result)
+        self.assertEqual(rc, 2)
+        self.assertEqual(calls, [])                                  # never evaluated
+        self.assertIsNone(out['score'])
+        self.assertFalse(out['complete'])
+        self.assertTrue(out['shared']['invalid'].startswith('export_error: submission packing'))
+        # no export error recorded (export_error None, as in every results/ run): scored as before
+        result['shared_work'].update(submission='official/shared/org__repo.abc/submission.tar.gz', export_error=None)
+        rc, out, calls = self.score({'agents': 4, 'task': 'org__repo.abc', 'shared_work': True},
+                                    {'shared': {'score': .7}}, result)
+        self.assertEqual((rc, out['score'], out['complete'], len(calls)), (0, .7, True, 1))
+
+    def test_agent_export_error_is_invalid_even_with_a_package(self):
+        rows = {'agent_0': {'score': .4}, 'agent_1': {'score': .99}, 'agent_2': {'score': .5}}
+        result = {'agents': [{'agent': 0, 'status': 'final', 'submission': 'x'},
+                             {'agent': 1, 'status': 'final', 'export_error': 'TimeoutError'},
+                             {'agent': 2, 'status': 'final', 'export_error': ''}]}   # '' (an older run.py) as well
+        rc, out, calls = self.score({'agents': 3, 'task': 'org__repo.abc'}, rows, result)
+        self.assertEqual(rc, 2)
+        self.assertEqual(len(calls), 1)                              # agent_0 only
+        self.assertTrue(str(calls[0].args[0][0]).endswith('official/agent_0'))
+        self.assertEqual(out['agents']['agent_1'], {'score': None, 'invalid': 'export_error: TimeoutError'})
+        self.assertEqual(out['agents']['agent_2'], {'score': None, 'invalid': 'export_error: no message'})
+        self.assertFalse(out['complete'])
+        self.assertEqual((out['valid_agents'], out['best_of_n'], out['mean_score'], out['best_valid_partial']),
+                         (1, None, None, .4))
+        # without result.json (or with no export errors): every package scored as before
+        rc, out, calls = self.score({'agents': 3, 'task': 'org__repo.abc'}, rows)
+        self.assertEqual((rc, out['complete'], out['best_of_n'], len(calls)), (0, True, .99, 3))
 
     def test_private_scoring_error_never_costs_the_score(self):
         with tempfile.TemporaryDirectory() as d:
